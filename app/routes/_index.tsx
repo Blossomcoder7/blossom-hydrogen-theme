@@ -8,7 +8,9 @@ import {
 } from "~/components/CollectionCard";
 import { CloserLook, EditorialHero } from "~/components/EditorialHome";
 import { ProductCard, PRODUCT_CARD_FRAGMENT, type ProductCardData } from "~/components/ProductCard";
+import { Runway } from "~/components/Runway";
 import { selectHomeHero } from "~/lib/home-hero";
+import { demoLooks, looksFromCollections } from "~/lib/runway-looks";
 import { storefrontClientContext } from "~/lib/storefront";
 import {
   FALLBACK_SHOP_NAME,
@@ -33,6 +35,44 @@ const HOME_QUERY = gql(
       collections(first: 3) {
         nodes {
           ...CollectionCard
+        }
+      }
+      runwayLooks: collections(first: 8, query: "title:Look*", sortKey: TITLE) {
+        nodes {
+          title
+          description
+          image {
+            url
+            altText
+          }
+          products(first: 3) {
+            nodes {
+              handle
+              title
+              description
+              featuredImage {
+                url
+              }
+              options {
+                name
+              }
+              variants(first: 100) {
+                nodes {
+                  id
+                  title
+                  availableForSale
+                  price {
+                    amount
+                    currencyCode
+                  }
+                  compareAtPrice {
+                    amount
+                    currencyCode
+                  }
+                }
+              }
+            }
+          }
         }
       }
       heroCollections: collections(first: 1, sortKey: UPDATED_AT, reverse: true) {
@@ -82,7 +122,12 @@ export const loader = withStorefrontRateLimit(async ({ context }: Route.LoaderAr
   // category list above.
   const heroCollections = data?.heroCollections.nodes ?? [];
 
+  const runwayCollections = data?.runwayLooks.nodes ?? [];
+  const storeLooks = looksFromCollections(runwayCollections);
+
   return {
+    looks: storeLooks.length > 0 ? storeLooks : demoLooks(),
+    currency: featuredProducts[0]?.priceRange.minVariantPrice.currencyCode ?? "USD",
     featuredProducts,
     featuredCollections,
     heroCollections,
@@ -160,6 +205,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
 
   return (
     <main className="editorial flex-1" id="main-content" tabIndex={-1}>
+      <Runway looks={loaderData.looks} currency={loaderData.currency} />
       <EditorialHero hero={hero} products={loaderData.featuredProducts} />
       <NewArrivals products={loaderData.featuredProducts} />
       <CloserLook products={loaderData.featuredProducts.slice(4)} />

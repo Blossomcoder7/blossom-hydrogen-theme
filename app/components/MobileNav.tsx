@@ -1,12 +1,18 @@
 import { Link } from "react-router";
 
-import { closeMobileNavDrawer, MOBILE_NAV_DRAWER_ID, openDialogFallback } from "~/lib/cart-drawer";
+import {
+  closeMobileNavDrawer,
+  MOBILE_NAV_DRAWER_ID,
+  openDialogFallback,
+  openDialogFromLinkClick,
+  SEARCH_DRAWER_ID,
+} from "~/lib/cart-drawer";
 
 export function MobileNav() {
   return (
     <dialog
       id={MOBILE_NAV_DRAWER_ID}
-      className="drawer-left bg-surface text-on-surface"
+      className="drawer-right bg-surface text-on-surface"
       aria-labelledby="mobile-nav-title"
       data-testid="mobile-nav"
       closedby="any"
@@ -18,7 +24,7 @@ export function MobileNav() {
             id="mobile-nav-title"
             aria-live="polite"
           >
-            Mobile navigation
+            Menu
           </span>
           <button
             type="button"
@@ -32,7 +38,7 @@ export function MobileNav() {
           </button>
         </div>
         <div className="flex-1 overflow-y-auto p-4">
-          <nav aria-label="Mobile navigation">
+          <nav aria-label="Main navigation">
             <ul role="list" className="flex flex-col">
               <li>
                 <Link
@@ -41,6 +47,27 @@ export function MobileNav() {
                   onClick={() => closeMobileNavDrawer()}
                 >
                   Collections
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/search"
+                  className="min-h-touch-target text-on-surface flex items-center rounded-sm text-xl font-normal no-underline hover:opacity-70 motion-safe:transition-opacity"
+                  onClick={(event) => {
+                    closeMobileNavDrawer();
+                    openDialogFromLinkClick(event, SEARCH_DRAWER_ID);
+                  }}
+                >
+                  Search
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/account"
+                  className="min-h-touch-target text-on-surface flex items-center rounded-sm text-xl font-normal no-underline hover:opacity-70 motion-safe:transition-opacity"
+                  onClick={() => closeMobileNavDrawer()}
+                >
+                  Account
                 </Link>
               </li>
             </ul>
@@ -64,7 +91,7 @@ export function MobileNavTrigger() {
       data-testid="nav-trigger"
       onClick={() => openDialogFallback(MOBILE_NAV_DRAWER_ID)}
     >
-      <img src="/icons/icon-menu.svg" alt="" className="size-5" aria-hidden="true" />
+      <span className="h-[7px] w-7 border-y-[1.5px] border-current" aria-hidden="true" />
     </button>
   );
 }

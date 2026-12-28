@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "@fontsource-variable/bricolage-grotesque";
 @import "@fontsource-variable/figtree";
+@import "@fontsource-variable/archivo/wdth.css";
 @import "./tokens.css";
 
 /* App-only CSS the frozen core (tokens.css) does not own.
@@ -132,7 +133,7 @@ body:has(.drawer-left[open]) {
   white-space: nowrap;
 }
 .blossom_call_para {
-    max-width: 480px;
+  max-width: 480px;
 }
 .bloom-marquee-track {
   display: inline-flex;
