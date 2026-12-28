@@ -131,7 +131,9 @@ body:has(.drawer-left[open]) {
   color: var(--color-interactive-text);
   white-space: nowrap;
 }
-
+.blossom_call_para {
+    max-width: 480px;
+}
 .bloom-marquee-track {
   display: inline-flex;
   gap: 3rem;

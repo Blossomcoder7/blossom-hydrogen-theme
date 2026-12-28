@@ -5,6 +5,7 @@ import { Link } from "react-router";
 import type { HomeHeroData } from "~/lib/home-hero";
 
 const WORDMARK = ["Blossom", "Products"];
+const WORDPARA = "Blossom Products is a demo storefront built with Hydrogen and Tailwind CSS. It showcases the capabilities of Shopify's Hydrogen framework and provides a starting point for building custom storefronts.";
 
 export function HomeHero({ hero }: { hero: HomeHeroData }) {
   const [failedImageUrl, setFailedImageUrl] = useState<string | null>(null);
@@ -34,15 +35,25 @@ export function HomeHero({ hero }: { hero: HomeHeroData }) {
           </span>
         ))}
       </h1>
-
+<p className="type-body-lg text-on-surface-secondary mt-2 wrap-anywhere whitespace-pre-line blossom_call_para">
+  <motion.span
+    initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+    animate={{ opacity: 1, y: 0 }}
+    transition={{ delay: 0.8, duration: 10, ease: [0.22, 1, 0.36, 1] }}
+  >
+    {WORDPARA}
+  </motion.span>
+</p>
+        
       <motion.div
         className="mt-8 mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
         initial={reduceMotion ? false : { opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.9, duration: 0.7 }}
+        transition={{ delay: 0.9, duration: 10, ease: [0.22, 1, 0.36, 1] }}
       >
         <div className="max-w-prose">
           <p className="type-heading-xl">{hero.heading}</p>
+          
           {hero.description ? (
             <p className="type-body-lg text-on-surface-secondary mt-2 wrap-anywhere whitespace-pre-line">
               {hero.description}

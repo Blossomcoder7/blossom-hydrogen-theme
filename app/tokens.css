@@ -9,7 +9,7 @@
 
 @theme {
   /* Surfaces */
-  --color-surface: #ffffff;
+  --color-surface: #fff;
   --color-surface-secondary: #e3e3e3;
   --color-on-surface: #000000;
   --color-on-surface-secondary: #6b7280;
@@ -284,8 +284,7 @@
     width: 2.5rem;
     height: 2.5rem;
   }
-  .swatch-buttons {
-  }
+
   /* Selected/check overlay on a color swatch: a tokenized ~25% black scrim
      (replaces a raw bg-black/25), so the white check always reads against it. */
   .swatch-scrim {
