@@ -1,7 +1,4 @@
 import { gql, withStorefrontRateLimit } from "@shopify/hydrogen";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useEffect, useRef, type RefObject } from "react";
 import { Link, useRouteLoaderData } from "react-router";
 
 import {
@@ -9,7 +6,7 @@ import {
   COLLECTION_CARD_FRAGMENT,
   type CollectionCardData,
 } from "~/components/CollectionCard";
-import { HomeHero } from "~/components/HomeHero";
+import { CloserLook, EditorialHero } from "~/components/EditorialHome";
 import { ProductCard, PRODUCT_CARD_FRAGMENT, type ProductCardData } from "~/components/ProductCard";
 import { selectHomeHero } from "~/lib/home-hero";
 import { storefrontClientContext } from "~/lib/storefront";
@@ -21,6 +18,8 @@ import {
 import type { loader as rootLoader } from "~/root";
 
 import type { Route } from "./+types/_index";
+
+import "~/editorial.css";
 
 const HOME_QUERY = gql(
   `
@@ -65,7 +64,7 @@ export function meta({ matches }: Route.MetaArgs) {
   return [
     { title: formatPageTitle("Home", shopName) },
     {
-      name: "title",
+      name: "description",
       content: `Shop new arrivals and featured categories at ${shopName}.`,
     },
   ];
@@ -92,25 +91,36 @@ export const loader = withStorefrontRateLimit(async ({ context }: Route.LoaderAr
 
 function NewArrivals({ products }: { products: readonly ProductCardData[] }) {
   return (
-    <section
-      className="w-full overflow-hidden pt-24 pb-16"
-      aria-labelledby="new-arrivals-heading"
-      data-bloom-showcase
-    >
-      <div className="max-w-page px-margin mx-auto mb-10 flex items-end justify-between gap-4">
-        <h2 id="new-arrivals-heading" className="type-heading-xl">
-          New arrivals for Blossom
-        </h2>
+    <section className="w-full pt-24" aria-labelledby="new-arrivals-heading">
+      <div className="px-margin mb-5 flex items-end justify-between gap-4">
+        <h2 id="new-arrivals-heading">New arrivals for Blossom</h2>
         <Link
           to="/collections"
-          className="min-h-touch-target text-on-surface focus-visible:outline-accent inline-flex items-center rounded-sm text-sm font-normal underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+          className="min-h-touch-target text-on-surface focus-visible:outline-accent inline-flex items-center gap-1 rounded-sm text-sm font-normal no-underline hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 motion-safe:transition-opacity"
         >
-          See all collections
+          <span>Collections</span>
+          <span
+            className="inline-flex size-4 shrink-0 items-center justify-center"
+            aria-hidden="true"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="size-4"
+            >
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </span>
         </Link>
       </div>
 
       {products.length > 0 ? (
-        <ul role="list" className="bloom-showcase-track px-margin" data-bloom-track>
+        <ul role="list" className="ed-rail">
           {products.map((product) => (
             <li key={product.handle}>
               <ProductCard product={product} context="collection" />
@@ -122,34 +132,16 @@ function NewArrivals({ products }: { products: readonly ProductCardData[] }) {
   );
 }
 
-const MARQUEE_WORDS = ["Freshly picked", "Made to keep", "Blossom Products", "New every season"];
-
-function Marquee() {
-  // Two copies so the -50% loop is seamless.
-  return (
-    <div className="bloom-marquee" aria-hidden="true">
-      <div className="bloom-marquee-track" data-bloom-marquee>
-        {[...MARQUEE_WORDS, ...MARQUEE_WORDS].map((word, i) => (
-          <span key={i}>{word}</span>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 function ShopByCategory({ collections }: { collections: readonly CollectionCardData[] }) {
   return (
-    <section className="w-full py-12" aria-labelledby="category-heading">
-      <h2 id="category-heading" className="type-heading-xl max-w-page px-margin mx-auto mb-8">
+    <section className="px-margin w-full pb-20" aria-labelledby="category-heading">
+      <h2 id="category-heading" className="mb-5">
         Shop by category
       </h2>
       {collections.length > 0 ? (
-        <ul
-          role="list"
-          className="max-w-page px-margin mx-auto grid grid-cols-1 gap-6 md:grid-cols-3"
-        >
+        <ul role="list" className="ed-categories">
           {collections.map((collection) => (
-            <li key={collection.handle} className="bloom-category" data-bloom-parallax>
+            <li key={collection.handle}>
               <CollectionCard collection={collection} />
             </li>
           ))}
@@ -166,92 +158,12 @@ export default function Home({ loaderData }: Route.ComponentProps) {
     rootData?.shopInfo.name ?? FALLBACK_SHOP_NAME,
   );
 
-  const mainRef = useRef<HTMLElement>(null);
-  useHomeScrollMotion(mainRef);
-
   return (
-    <main ref={mainRef} className="flex-1" id="main-content" tabIndex={-1}>
-      <HomeHero hero={hero} />
-      <Marquee />
+    <main className="editorial flex-1" id="main-content" tabIndex={-1}>
+      <EditorialHero hero={hero} products={loaderData.featuredProducts} />
       <NewArrivals products={loaderData.featuredProducts} />
+      <CloserLook products={loaderData.featuredProducts.slice(4)} />
       <ShopByCategory collections={loaderData.featuredCollections} />
     </main>
   );
-}
-
-/** Scroll-driven motion for the homepage. Runs only in the browser and only
- * when the visitor has not asked for reduced motion. */
-function useHomeScrollMotion(scope: RefObject<HTMLElement | null>) {
-  useEffect(() => {
-    if (!scope.current) return;
-    gsap.registerPlugin(ScrollTrigger);
-    const mm = gsap.matchMedia(scope.current);
-
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
-      // Hero image opens out from an inset window as the page scrolls.
-      const frame = scope.current?.querySelector("[data-bloom-frame]");
-      if (frame) {
-        gsap
-          .timeline({
-            scrollTrigger: { trigger: frame, start: "top 90%", end: "top 10%", scrub: 0.6 },
-          })
-          .fromTo(
-            frame,
-            { clipPath: "inset(8% 10% round 1.25rem)" },
-            { clipPath: "inset(0% 0% round 1.25rem)", ease: "none" },
-          )
-          .fromTo(frame.querySelector("img"), { scale: 1.25 }, { scale: 1, ease: "none" }, 0);
-      }
-
-      // Marquee loops on its own and speeds up with scroll velocity.
-      const marquee = gsap.to("[data-bloom-marquee]", {
-        xPercent: -50,
-        duration: 28,
-        ease: "none",
-        repeat: -1,
-      });
-      ScrollTrigger.create({
-        onUpdate: (self) => {
-          const boost = 1 + Math.min(Math.abs(self.getVelocity()) / 400, 4);
-          gsap.to(marquee, { timeScale: boost, duration: 0.2, overwrite: true });
-          gsap.to(marquee, { timeScale: 1, duration: 1, delay: 0.2 });
-        },
-      });
-
-      // Category images drift slower than the page.
-      gsap.utils.toArray<HTMLElement>("[data-bloom-parallax] img").forEach((img) => {
-        gsap.fromTo(
-          img,
-          { yPercent: -8, scale: 1.18 },
-          {
-            yPercent: 8,
-            ease: "none",
-            scrollTrigger: { trigger: img, start: "top bottom", end: "bottom top", scrub: true },
-          },
-        );
-      });
-    });
-
-    // Desktop only: pin new arrivals and slide the row sideways.
-    mm.add("(prefers-reduced-motion: no-preference) and (min-width: 64rem)", () => {
-      const section = scope.current?.querySelector<HTMLElement>("[data-bloom-showcase]");
-      const track = section?.querySelector<HTMLElement>("[data-bloom-track]");
-      if (!section || !track) return;
-      const distance = () => Math.max(0, track.scrollWidth - window.innerWidth);
-      gsap.to(track, {
-        x: () => -distance(),
-        ease: "none",
-        scrollTrigger: {
-          trigger: section,
-          start: "top top",
-          end: () => `+=${distance()}`,
-          pin: true,
-          scrub: 0.8,
-          invalidateOnRefresh: true,
-        },
-      });
-    });
-
-    return () => mm.revert();
-  }, [scope]);
 }
