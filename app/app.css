@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/figtree";
 @import "./tokens.css";
 
 /* App-only CSS the frozen core (tokens.css) does not own.
@@ -86,292 +88,90 @@ body:has(.drawer-left[open]) {
   overflow: hidden;
 }
 
-/* ─── Liquid homepage ─────────────────────────────────────────────────────────
- * Everything is scoped to .liquid-home and colored by --liquid. */
-.liquid-home {
-  --liquid: var(--color-primary);
-  --radius-card: 1.75rem;
-  --type-heading-xl-size: clamp(2rem, 4.5vw, 3.75rem);
-  background: #e9ecee;
-  overflow-x: clip;
+/* ─── Bloom homepage ──────────────────────────────────────────────────────────
+ * Motion lives in HomeMotion.tsx (GSAP) and HomeHero.tsx (Framer Motion);
+ * these rules are the resting layout, which is also the reduced-motion view. */
+.bloom-wordmark {
+  font-size: clamp(3.25rem, 15.5vw, 15rem);
+  font-weight: 600;
+  line-height: 0.82;
+  letter-spacing: -0.065em;
+  color: var(--color-primary);
 }
 
-.liquid-home .type-heading-xl {
-  font-weight: 500;
-  letter-spacing: -0.04em;
-  line-height: 1;
-}
-
-/* A liquid surface: --wave is a quarter of the wavelength. Two rows of circles,
- * one filled and one cut out, make the curve without an image file. */
-.liquid-pool::before,
-.liquid-pool::after,
-.liquid-home .rounded-card::after {
-  --r: calc(var(--wave) * 3.1623);
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  mask:
-    radial-gradient(var(--r) at 50% calc(var(--wave) * 4), #000 calc(100% - 1px), #0000) 0 0 /
-      calc(var(--wave) * 4) 100% repeat-x,
-    radial-gradient(var(--r) at 50% calc(var(--wave) * -3), #0000 calc(100% - 1px), #000)
-      calc(var(--wave) * 2) var(--wave) / calc(var(--wave) * 4) 100% repeat-x;
-}
-
-.liquid-hero {
-  --title: clamp(3.25rem, 12vw, 11rem);
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  min-height: min(82svh, 56rem);
+.bloom-wordmark-line {
+  display: block;
   overflow: hidden;
-  border-radius: 1.75rem;
-  background: color-mix(in oklab, var(--liquid) 10%, white);
+  padding-bottom: 0.06em;
 }
 
-.liquid-title {
+.bloom-wordmark-line + .bloom-wordmark-line {
+  text-align: end;
+}
+
+.bloom-letter {
+  display: inline-block;
+}
+
+.bloom-frame {
   position: relative;
-  padding: 6rem clamp(1.25rem, 4vw, 4rem) 0;
-  font-size: var(--title);
-  font-weight: 500;
-  letter-spacing: -0.055em;
-  line-height: 0.9;
-  overflow-wrap: anywhere;
+  overflow: hidden;
+  height: min(88svh, 56rem);
+  border-radius: 1.25rem;
+  background: var(--color-surface-secondary);
 }
 
-/* Overlaps the title by a third of a line, so the words stand in the liquid. */
-.liquid-pool {
-  /* Whole pixels: a fractional offset shows a hairline at the edge of the mask. */
-  --wave: round(clamp(3.5rem, 7vw, 6.5rem), 1px);
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  margin-top: calc(var(--title) * -0.36 - var(--wave) * 0.84);
-  padding: calc(var(--title) * 0.36 + var(--wave) * 0.84 + 2rem) clamp(1.25rem, 4vw, 4rem) 2.5rem;
+.bloom-frame img {
+  will-change: transform;
 }
 
-.liquid-pool > * {
-  position: relative;
-  z-index: 1;
+.bloom-marquee {
+  overflow: hidden;
+  background: var(--color-primary);
+  color: var(--color-interactive-text);
+  white-space: nowrap;
 }
-
-.liquid-pool::before {
-  background: var(--liquid);
-  opacity: 0.45;
-  translate: 0 -14px;
+.blossom_call_para {
+    max-width: 480px;
 }
-
-.liquid-pool::after {
-  background: linear-gradient(
-    color-mix(in srgb, var(--liquid) 50%, transparent) calc(var(--wave) + var(--title) * 0.1),
-    color-mix(in srgb, var(--liquid) 90%, transparent) calc(var(--wave) + var(--title) * 0.42)
-  );
-}
-
-.liquid-drips {
-  position: absolute !important;
-  z-index: 0 !important;
-  inset: auto 0 calc(100% - var(--wave) * 1.1);
-  height: 100svh;
-  pointer-events: none;
-}
-
-.liquid-drips span {
-  position: absolute;
-  inset-block: 0;
-  inset-inline-start: 18%;
-  opacity: 0;
-}
-
-.liquid-drips span:nth-child(2) {
-  inset-inline-start: 57%;
-}
-
-.liquid-drips span:nth-child(3) {
-  inset-inline-start: 86%;
-}
-
-.liquid-drips span::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  width: 1.1rem;
-  height: 1.9rem;
-  border-radius: 999px;
-  background: var(--liquid);
-}
-
-/* On hover a drop pulls out of the pill; the goo filter draws the neck. */
-.liquid-button {
+.bloom-marquee-track {
   display: inline-flex;
-  align-items: center;
-  gap: 1rem;
-  height: 3.5rem;
-  margin-inline-end: 3.1rem;
-  padding-inline: 1.75rem 1.1rem;
-  border-radius: 999px;
-  color: var(--liquid);
+  gap: 3rem;
+  padding: 1.1rem 1.5rem;
+  font-size: clamp(1.5rem, 4vw, 3rem);
   font-weight: 500;
-  text-decoration: none;
+  letter-spacing: -0.03em;
 }
 
-.liquid-button:focus-visible {
-  outline: 2px solid white;
-  outline-offset: 4px;
+/* Desktop: the product row is one long strip that GSAP slides while pinned. */
+.bloom-showcase-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(15rem, 70vw);
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
 }
 
-.liquid-button-shape {
-  position: absolute;
-  inset: 0;
-  filter: url("#liquid-goo");
+.bloom-showcase-track > li {
+  scroll-snap-align: start;
 }
 
-.liquid-button-shape::before,
-.liquid-button-shape::after {
-  content: "";
-  position: absolute;
-  inset-block: 0;
-  border-radius: 999px;
-  background: white;
-}
-
-.liquid-button-shape::before {
-  inset-inline: 0;
-}
-
-.liquid-button-shape::after {
-  inset-inline-end: 0;
-  width: 3.5rem;
-  scale: 0.86;
-}
-
-.liquid-button > svg {
-  position: relative;
-  width: 1.4rem;
-}
-
-/* Cards: liquid stands in the category tiles and rises into product photos on hover. */
-.liquid-home .rounded-card::after {
-  --wave: 3rem;
-  background: color-mix(in srgb, var(--liquid) 62%, transparent);
-  translate: 0 100%;
-}
-
-.liquid-home a.rounded-card::after {
-  translate: 0 round(56%, 1px);
-}
-
-@media (hover: hover) {
-  .liquid-home .group:hover .rounded-card::after {
-    translate: 0 round(62%, 1px);
-  }
-
-  .liquid-home a.rounded-card:hover::after {
-    translate: 0 round(30%, 1px);
+@media (min-width: 64rem) {
+  .bloom-showcase-track {
+    grid-auto-columns: 24rem;
+    overflow: visible;
+    width: max-content;
   }
 }
 
-@media (hover: hover) and (pointer: fine) {
-  /* shortcut: only Chromium bends the backdrop; other browsers show the tint alone. */
-  .liquid-pool::after {
-    backdrop-filter: url("#liquid-bend");
-  }
+.bloom-category {
+  overflow: hidden;
+  border-radius: 1.25rem;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .liquid-pool {
-    animation: liquid-rise 1.4s var(--ease-ui) backwards;
-  }
-
-  .liquid-pool::before {
-    animation: liquid-flow 11s linear infinite reverse;
-  }
-
-  .liquid-pool::after {
-    animation: liquid-flow 8s linear infinite;
-  }
-
-  .liquid-drips span {
-    animation: liquid-drip 6s 1.5s cubic-bezier(0.55, 0, 0.9, 0.5) infinite;
-  }
-
-  .liquid-drips span:nth-child(2) {
-    animation-delay: 3.4s;
-  }
-
-  .liquid-drips span:nth-child(3) {
-    animation-delay: 5.1s;
-  }
-
-  .liquid-button-shape::after,
-  .liquid-button > svg {
-    transition: translate 0.6s var(--ease-ui);
-  }
-
-  .liquid-button:is(:hover, :focus-visible) > svg {
-    translate: 3.1rem 0;
-  }
-
-  .liquid-button:is(:hover, :focus-visible) .liquid-button-shape::after {
-    translate: 3.1rem 0;
-  }
-
-  .liquid-home .rounded-card::after {
-    transition: translate 0.9s var(--ease-ui);
-  }
-
-  .liquid-home .group:hover .rounded-card::after,
-  .liquid-home a.rounded-card:hover::after {
-    animation: liquid-flow 4s linear infinite;
-  }
-
-  @supports (animation-timeline: view()) {
-    .liquid-reveal {
-      animation: liquid-reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 70%;
-    }
-  }
-}
-
-@keyframes liquid-flow {
-  to {
-    mask-position:
-      calc(var(--wave) * -4) 0,
-      calc(var(--wave) * -2) var(--wave);
-  }
-}
-
-@keyframes liquid-rise {
-  from {
-    transform: translateY(70%);
-  }
-}
-
-@keyframes liquid-drip {
-  0% {
-    opacity: 1;
-    transform: translateY(-100%);
-  }
-  22% {
-    opacity: 1;
-    transform: none;
-  }
-  23%,
-  100% {
-    opacity: 0;
-    transform: none;
-  }
-}
-
-@keyframes liquid-reveal {
-  from {
-    opacity: 0;
-    transform: translateY(3rem);
+@media (prefers-reduced-motion: reduce) {
+  .bloom-frame img {
+    will-change: auto;
   }
 }
