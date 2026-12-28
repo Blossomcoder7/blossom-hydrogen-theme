@@ -63,24 +63,12 @@ export function Header({ shopInfo }: { shopInfo: StorefrontShop }) {
             className="text-on-surface focus-visible:outline-accent inline-flex max-w-48 min-w-0 items-center rounded-sm text-lg font-medium no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
           >
             <span className="text-primary text-xl leading-none font-semibold tracking-[-0.04em] whitespace-nowrap">
-              Blossom Products
+              Blossom
             </span>
           </Link>
         </div>
 
-        <nav
-          aria-label="Main navigation"
-          className="mx-8 hidden min-w-0 flex-1 items-center gap-8 overflow-x-auto md:flex"
-          data-desktop-nav
-        >
-          <Link
-            to="/collections"
-            className="text-on-surface focus-visible:outline-accent shrink-0 rounded-sm text-sm font-normal whitespace-nowrap no-underline hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 motion-safe:transition-opacity"
-          >
-            Collections
-          </Link>
-        </nav>
-
+      
         <div className="flex shrink-0 items-center gap-0">
           <Link
             to="/search"
