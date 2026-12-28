@@ -1,0 +1,709 @@
+@import "@fontsource-variable/archivo/wdth.css";
+
+/* Runway lookbook, ported from the Smartduke Studio Liquid section.
+   Every rule below starts with .slr (this section) or .slr-fly (its flying bag), and every
+   animation name starts with slr-, so nothing here can reach another section. */
+.slr.slr {
+  --ink: #111113;
+  --soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --pad: clamp(16px, 2.6vw, 44px);
+  --head: 65px; /* the sticky site header */
+  --tone: #e5e5ea;
+  --accent: #a3201b;
+  position: relative;
+  display: block;
+  grid-column: 1 / -1;
+  width: 100%;
+  isolation: isolate;
+  background: var(--tone);
+  color: var(--ink);
+  font:
+    400 14px/1.45 "Archivo Variable",
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+  letter-spacing: normal;
+  text-align: left;
+  text-transform: none;
+  -webkit-font-smoothing: antialiased;
+}
+.slr.slr *,
+.slr.slr *::before,
+.slr.slr *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
+}
+.slr.slr :is(h2, h3, p, a, b, s, span, li, button, select, summary) {
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+.slr.slr a {
+  text-decoration: none;
+}
+.slr.slr ul {
+  list-style: none;
+}
+.slr.slr button {
+  background: transparent;
+  border-radius: 0;
+  cursor: pointer;
+}
+.slr.slr img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.slr.slr svg {
+  display: block;
+}
+.slr.slr :focus-visible {
+  box-shadow: none;
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.slr.slr [hidden] {
+  display: none !important;
+}
+.slr.slr .rw-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ───── the scene ───── */
+.slr.slr .rw {
+  --fh: min(78svh, 52vw); /* the front model: height, place from the left, feet from the bottom */
+  --fx: 32%;
+  --fy: 7svh;
+  --panel: 35.5vw;
+  position: relative;
+  height: calc(100svh - var(--head));
+  min-height: 600px;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.42)), var(--tone);
+  transition: background-color 0.9s var(--soft);
+}
+.slr.slr .rw-floor {
+  position: absolute;
+  display: block;
+  left: 3vw;
+  width: 58vw;
+  bottom: calc(var(--fy) - 1px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(17, 17, 19, 0.28) 15% 85%, transparent);
+}
+
+.slr.slr .rw-label {
+  font-size: 11px;
+  font-weight: 600;
+  font-stretch: 125%;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+/* ───── the models ───── */
+.slr.slr .rw-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.slr.slr .rw-stage:focus {
+  outline: 0;
+}
+.slr.slr .rw-stage:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -6px;
+}
+.slr.slr .rw.is-drag .rw-stage,
+.slr.slr .rw.is-drag .rw-figure {
+  cursor: grabbing !important;
+}
+.slr.slr .rw-figure {
+  position: absolute;
+  left: var(--fx);
+  bottom: var(--fy);
+  height: var(--fh);
+  transform-origin: 50% 100%;
+  transform: translate(-50%, 0) translate(calc(var(--x) * 1vw), calc(var(--y) * 1svh))
+    scale(var(--s)) translateY(-40%) perspective(1100px) rotateY(var(--r)) translateY(40%);
+  opacity: var(--o);
+  filter: blur(var(--b));
+  will-change: transform, filter;
+}
+.slr.slr .rw:not(.is-moving) .rw-figure {
+  transition:
+    opacity 0.3s,
+    filter 0.3s;
+}
+@media (hover: hover) {
+  .slr.slr .rw:not(.is-drag) .rw-figure:not(.is-front):hover {
+    filter: blur(0);
+  }
+}
+.slr.slr .rw-body {
+  position: relative;
+  height: 100%;
+}
+.slr.slr .rw-figure.is-front .rw-body {
+  animation: slr-breathe 6s ease-in-out infinite;
+}
+.slr.slr .rw-img {
+  height: 100%;
+  width: auto;
+  max-width: none;
+  pointer-events: none;
+}
+.slr.slr .rw-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: -1.4%;
+  width: 90%;
+  height: 3.6%;
+  border-radius: 50%;
+  background: rgba(17, 17, 19, 0.3);
+  filter: blur(11px);
+  transform: translateX(-50%);
+}
+
+/* ───── stepping ───── */
+.slr.slr .rw-step {
+  position: absolute;
+  left: var(--fx);
+  bottom: 1.2svh;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transform: translateX(-50%);
+}
+.slr.slr .rw-step button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+}
+.slr.slr .rw-step > button {
+  opacity: 0.55;
+  transition:
+    opacity 0.25s,
+    transform 0.3s var(--soft);
+}
+.slr.slr .rw-step > button:hover {
+  opacity: 1;
+  transform: scale(1.15);
+}
+.slr.slr .rw-ticks {
+  display: flex;
+}
+.slr.slr .rw-ticks button {
+  width: 24px;
+}
+.slr.slr .rw-ticks i {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.3;
+}
+.slr.slr .rw-ticks .is-on i {
+  height: 3px;
+  opacity: 1;
+}
+
+/* ───── the pieces, hanging side by side ───── */
+.slr.slr .rw-look {
+  position: absolute;
+  right: var(--pad);
+  top: 4.5svh;
+  bottom: 3.2svh;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  width: calc(var(--panel) - var(--pad));
+}
+.slr.slr .rw-label {
+  line-height: 1.75;
+  animation: slr-rise 0.7s var(--soft) backwards;
+}
+.slr.slr .rw-pieces {
+  display: grid;
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  gap: 0 clamp(8px, 1vw, 18px);
+  flex: 1;
+  min-height: 0;
+  margin-top: 3.4svh;
+  border-top: 2px solid rgba(17, 17, 19, 0.75); /* the rail */
+}
+.slr.slr .rw-piece {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.slr.slr .rw-cloth {
+  position: relative;
+  flex: 1;
+  min-height: 110px;
+  margin-top: 6px;
+  cursor: grab;
+  touch-action: pan-x pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  animation: slr-hang 0.9s var(--soft) calc(0.05s + var(--k) * 0.09s) backwards;
+}
+.slr.slr .rw-cloth.is-held {
+  cursor: grabbing;
+}
+.slr.slr .rw-cloth img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 0;
+}
+.slr.slr .rw-cloth.is-cloth img {
+  opacity: 0;
+}
+.slr.slr .rw-cloth canvas {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+}
+.slr.slr .rw-info {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: clamp(148px, 21svh, 196px);
+  padding-top: 12px;
+  border-top: 1px solid rgba(17, 17, 19, 0.16);
+  animation: slr-rise 0.8s var(--soft) calc(0.12s + var(--k) * 0.09s) backwards;
+}
+.slr.slr .rw-info h3 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: clamp(13px, 1.08vw, 17px);
+  font-weight: 650;
+  font-stretch: 84%;
+  line-height: 1.15;
+}
+.slr.slr .rw-text {
+  min-height: 0;
+  overflow: hidden;
+}
+.slr.slr .rw-detail {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin-top: 5px;
+  font-size: 11px;
+  line-height: 1.35;
+  opacity: 0.6;
+}
+.slr.slr .rw-price {
+  display: flex;
+  gap: 7px;
+  align-items: baseline;
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.slr.slr .rw-price s {
+  font-size: 11px;
+  font-weight: 400;
+  opacity: 0.55;
+}
+.slr.slr .rw-sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  align-items: center;
+  min-height: 26px;
+}
+.slr.slr .rw-sizes button {
+  flex: 1 0 auto;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 4px;
+  border: 1px solid rgba(17, 17, 19, 0.16);
+  font-size: 10px;
+  font-weight: 600;
+  font-stretch: 112%;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.slr.slr .rw-sizes button:hover:not([disabled]) {
+  border-color: var(--ink);
+}
+.slr.slr .rw-sizes button[aria-checked="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+.slr.slr .rw-sizes button[disabled] {
+  opacity: 0.4;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+.slr.slr .rw-sizes select {
+  width: 100%;
+  height: 28px;
+  padding: 0 6px;
+  border: 1px solid rgba(17, 17, 19, 0.3);
+  border-radius: 0;
+  background: transparent;
+  font-size: 11px;
+  text-overflow: ellipsis;
+}
+.slr.slr .rw-one {
+  font-size: 11px;
+  opacity: 0.6;
+}
+.slr.slr .rw-add,
+.slr.slr .rw-all {
+  background: var(--ink);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 650;
+  font-stretch: 125%;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+.slr.slr .rw-add {
+  flex: none;
+  width: 100%;
+  height: 42px;
+  margin-top: 9px;
+}
+.slr.slr .rw-add:hover:not([disabled]),
+.slr.slr .rw-add.is-adding {
+  background: var(--accent);
+}
+.slr.slr .rw-add[aria-pressed="true"]:not(.is-adding) {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+.slr.slr .rw-add[disabled] {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.slr.slr .rw-all {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  width: 100%;
+  height: 54px;
+  margin-top: 14px;
+  padding: 0 22px;
+}
+.slr.slr .rw-all:hover {
+  background: var(--accent);
+}
+/* the round label that follows the pointer over the buttons */
+.slr.slr .rw-chip {
+  position: absolute;
+  left: -29px;
+  top: -29px;
+  z-index: 9;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 650;
+  font-stretch: 125%;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.3;
+  transition:
+    opacity 0.25s,
+    scale 0.35s var(--soft),
+    transform 0.12s linear;
+}
+.slr.slr .rw-chip.is-on {
+  opacity: 1;
+  scale: 1;
+}
+
+/* ───── messages ───── */
+.slr.slr .rw-toast {
+  position: absolute;
+  left: var(--fx);
+  top: 18px;
+  z-index: 9;
+  transform: translateX(-50%);
+}
+.slr.slr .rw-toast p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 46px;
+  padding: 7px 8px 7px 18px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 13px;
+  white-space: nowrap;
+  animation: slr-toast 0.5s var(--soft);
+}
+.slr.slr .rw-toast p.is-note {
+  padding-right: 18px;
+}
+.slr.slr .rw-toast a {
+  padding: 7px 13px;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 650;
+}
+
+/* ───── scrolling the page turns the models: the section stays put meanwhile ───── */
+.slr.slr.is-pinned {
+  height: calc(max(100svh - var(--head), 600px) + var(--walk) * 65svh);
+}
+.slr.slr.is-pinned .rw {
+  position: sticky;
+  top: var(--head);
+}
+
+/* ───── tablets ───── */
+@media (max-width: 1100px) and (min-width: 821px) {
+  .slr.slr .rw {
+    --panel: 46vw;
+    --fx: 27%;
+    --fh: min(70svh, 50vw);
+  }
+  .slr.slr .rw-floor {
+    width: 50vw;
+    left: 2vw;
+  }
+}
+
+/* ───── phones: models above, pieces below ───── */
+@media (max-width: 820px) {
+  .slr.slr .rw {
+    --fh: min(34svh, 84vw);
+    --fx: 50%;
+    --fy: calc(60svh - var(--head));
+    min-height: 640px;
+  }
+  .slr.slr .rw-floor {
+    left: 5vw;
+    width: 90vw;
+  }
+  .slr.slr .rw-step {
+    left: 0;
+    right: 0;
+    bottom: auto;
+    top: 24svh;
+    justify-content: space-between;
+    padding: 0 6px;
+    transform: none;
+  }
+  .slr.slr .rw-step {
+    pointer-events: none;
+  }
+  .slr.slr .rw-step > button {
+    width: 44px;
+    height: 44px;
+    pointer-events: auto;
+  }
+  .slr.slr .rw-ticks {
+    display: none;
+  }
+  .slr.slr .rw-look {
+    left: 0;
+    right: 0;
+    top: calc(40svh + 10px);
+    bottom: 14px;
+    width: auto;
+  }
+  .slr.slr .rw-label {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 var(--pad);
+    font-size: 9.5px;
+  }
+  .slr.slr .rw-pieces {
+    display: flex;
+    gap: 14px;
+    margin: 8px var(--pad) 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .slr.slr .rw-pieces::-webkit-scrollbar {
+    display: none;
+  }
+  .slr.slr .rw-piece {
+    flex: 0 0 43vw;
+    scroll-snap-align: start;
+  }
+  .slr.slr .rw-info {
+    height: 132px;
+    padding-top: 9px;
+  }
+  .slr.slr .rw-info h3 {
+    font-size: 14px;
+    -webkit-line-clamp: 1;
+  }
+  .slr.slr .rw-detail {
+    -webkit-line-clamp: 1;
+    margin-top: 3px;
+  }
+  .slr.slr .rw-price {
+    margin-top: 4px;
+  }
+  .slr.slr .rw-sizes button {
+    height: 30px;
+    min-width: 30px;
+    font-size: 11px;
+  }
+  .slr.slr .rw-add {
+    height: 42px;
+    margin-top: 8px;
+  }
+  .slr.slr .rw-all {
+    width: auto;
+    height: 50px;
+    margin: 12px var(--pad) 0;
+  }
+  .slr.slr .rw-toast {
+    left: var(--pad);
+    right: var(--pad);
+    transform: none;
+  }
+  .slr.slr .rw-toast p {
+    white-space: normal;
+  }
+  .slr.slr.is-pinned {
+    height: calc(max(100svh - var(--head), 640px) + var(--walk) * 55svh);
+  }
+}
+
+/* ───── the shopping bag: its own layer over the page, so it can reach the header ───── */
+.slr-fly {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  overflow: hidden;
+  pointer-events: none;
+}
+.slr-fly .slr-bag {
+  position: absolute;
+  aspect-ratio: 520 / 698;
+}
+.slr-fly :is(.slr-bag-back, .slr-bag-front) {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-origin: 50% 100%;
+  background: url("./assets/runway-bag.webp") 0 0 / 100% 100% no-repeat;
+}
+.slr-fly .slr-bag-back {
+  filter: drop-shadow(0 18px 22px rgba(17, 17, 19, 0.24));
+}
+/* the front panel and its handle: pieces drop in behind this */
+.slr-fly .slr-bag-front {
+  z-index: 2;
+  clip-path: polygon(
+    evenodd,
+    -1.4% 100.7%,
+    -1.4% 92.3%,
+    7.5% 32.2%,
+    17.2% 34.4%,
+    18.2% 36.5%,
+    36.1% 35.4%,
+    36% 23.6%,
+    37.2% 16.6%,
+    40.8% 9.5%,
+    46.7% 5%,
+    55.1% 2.9%,
+    61% 3.8%,
+    68.1% 7.3%,
+    73.5% 13.5%,
+    76.7% 21%,
+    78.4% 29.8%,
+    78.4% 32.9%,
+    96.3% 32.2%,
+    101.4% 94.5%,
+    101.4% 100.7%,
+    -1.4% 100.7%,
+    39.7% 35.3%,
+    39.6% 23.6%,
+    40.8% 15.7%,
+    44.4% 9.9%,
+    50.3% 6.2%,
+    56.2% 5.7%,
+    62.8% 7.5%,
+    68.1% 12.1%,
+    72.3% 18.3%,
+    74.1% 25.4%,
+    74.9% 33%,
+    39.7% 35.3%
+  );
+}
+.slr-fly .slr-item {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+@keyframes slr-breathe {
+  50% {
+    transform: translateY(-0.6%);
+  }
+}
+@keyframes slr-rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+@keyframes slr-hang {
+  from {
+    opacity: 0;
+    transform: translateX(60px) rotate(3deg);
+  }
+}
+@keyframes slr-toast {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slr.slr *,
+  .slr.slr *::before {
+    animation: none !important;
+  }
+}
