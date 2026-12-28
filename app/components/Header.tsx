@@ -47,8 +47,6 @@ export function Header({ shopInfo }: { shopInfo: StorefrontShop }) {
   // During the first load the count covers only changes made so far, so show none.
   const loading = useCart((state) => state.loading);
   const cartCountAnnouncement = useCartCountAnnouncement(totalQuantity, loading);
-  const [failedLogoUrl, setFailedLogoUrl] = useState<string | null>(null);
-  const logo = shopInfo.logo;
 
   return (
     <header className="border-border bg-surface sticky top-0 z-40 border-b">
@@ -62,26 +60,11 @@ export function Header({ shopInfo }: { shopInfo: StorefrontShop }) {
           </div>
           <Link
             to="/"
-            aria-label={shopInfo.name}
-            title={shopInfo.name}
             className="text-on-surface focus-visible:outline-accent inline-flex max-w-48 min-w-0 items-center rounded-sm text-lg font-medium no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
           >
-            {logo && failedLogoUrl !== logo.url ? (
-              <img
-                src={logo.url}
-                alt={logo.altText ?? shopInfo.name}
-                width={logo.width ?? undefined}
-                height={logo.height ?? undefined}
-                className="h-auto max-h-10 w-auto max-w-full object-contain"
-                // An SSR image can fail before hydration attaches onError, so also check on mount.
-                ref={(img) => {
-                  if (img?.complete && img.naturalWidth === 0) setFailedLogoUrl(logo.url);
-                }}
-                onError={() => setFailedLogoUrl(logo.url)}
-              />
-            ) : (
-              <span className="line-clamp-2 leading-tight wrap-anywhere">{shopInfo.name}</span>
-            )}
+            <span className="text-primary text-xl leading-none font-semibold tracking-[-0.04em] whitespace-nowrap">
+              Blossom Products
+            </span>
           </Link>
         </div>
 
