@@ -89,10 +89,10 @@ export const loader = withStorefrontRateLimit(async ({ context }: Route.LoaderAr
 
 function NewArrivals({ products }: { products: readonly ProductCardData[] }) {
   return (
-    <section className="bg-surface w-full pt-20 pb-12" aria-labelledby="new-arrivals-heading">
-      <div className="max-w-page px-margin mx-auto mb-4 flex items-center justify-between gap-4">
+    <section className="w-full pt-20 pb-12" aria-labelledby="new-arrivals-heading">
+      <div className="max-w-page px-margin mx-auto mb-8 flex items-center justify-between gap-4">
         <h2 id="new-arrivals-heading" className="type-heading-xl">
-          New arrivals
+          New arrivals for Blossom
         </h2>
         <Link
           to="/collections"
@@ -121,12 +121,9 @@ function NewArrivals({ products }: { products: readonly ProductCardData[] }) {
 
       {products.length > 0 ? (
         <div className="max-w-page px-margin mx-auto contain-paint">
-          <ul
-            role="list"
-            className="grid grid-cols-1 gap-x-1 gap-y-10 md:grid-cols-2 lg:grid-cols-4"
-          >
+          <ul role="list" className="grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4">
             {products.map((product) => (
-              <li key={product.handle}>
+              <li key={product.handle} className="liquid-reveal">
                 <ProductCard product={product} context="collection" />
               </li>
             ))}
@@ -140,13 +137,16 @@ function NewArrivals({ products }: { products: readonly ProductCardData[] }) {
 function ShopByCategory({ collections }: { collections: readonly CollectionCardData[] }) {
   return (
     <section className="w-full py-12" aria-labelledby="category-heading">
-      <h2 id="category-heading" className="type-heading-xl max-w-page px-margin mx-auto mb-4">
+      <h2 id="category-heading" className="type-heading-xl max-w-page px-margin mx-auto mb-8">
         Shop by category
       </h2>
       {collections.length > 0 ? (
-        <ul role="list" className="max-w-page px-margin mx-auto grid grid-cols-1 md:grid-cols-3">
+        <ul
+          role="list"
+          className="max-w-page px-margin mx-auto grid grid-cols-1 gap-4 md:grid-cols-3"
+        >
           {collections.map((collection) => (
-            <li key={collection.handle}>
+            <li key={collection.handle} className="liquid-reveal">
               <CollectionCard collection={collection} />
             </li>
           ))}
@@ -164,7 +164,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
   );
 
   return (
-    <main className="flex-1" id="main-content" tabIndex={-1}>
+    <main className="liquid-home flex-1" id="main-content" tabIndex={-1}>
       <HomeHero hero={hero} />
       <NewArrivals products={loaderData.featuredProducts} />
       <ShopByCategory collections={loaderData.featuredCollections} />
