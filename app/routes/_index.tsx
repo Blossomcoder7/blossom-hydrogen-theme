@@ -92,7 +92,7 @@ function NewArrivals({ products }: { products: readonly ProductCardData[] }) {
     <section className="bg-surface w-full pt-20 pb-12" aria-labelledby="new-arrivals-heading">
       <div className="max-w-page px-margin mx-auto mb-4 flex items-center justify-between gap-4">
         <h2 id="new-arrivals-heading" className="type-heading-xl">
-          New arrivals
+          New arrivals For Bloosom
         </h2>
         <Link
           to="/collections"
