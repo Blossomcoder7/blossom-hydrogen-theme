@@ -23,6 +23,7 @@ import { CartDrawer } from "~/components/CartDrawer";
 import { Footer } from "~/components/Footer";
 import { Header } from "~/components/Header";
 import { SearchDrawer } from "~/components/SearchDrawer";
+import { SmoothScroll } from "~/components/SmoothScroll";
 import { CartProvider } from "~/lib/cart";
 import { cartHandlers } from "~/lib/cart-handlers";
 import { useNonce } from "~/lib/csp";
@@ -161,6 +162,7 @@ export default function App({ loaderData }: Route.ComponentProps) {
     // definition in `lib/shop.ts` serves more than one locale.
     <LocaleProvider locale={loaderData.locale}>
       <CartProvider initialData={cartRoute?.cartData}>
+        <SmoothScroll />
         <PageViewedTracker />
         <CartAnalyticsTracker />
         <AnnouncementBar />
