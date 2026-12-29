@@ -18,13 +18,13 @@ export function EditorialHero({
 
   return (
     <section className="ed-hero px-margin" aria-labelledby="hero-heading">
-      <h1
+      <h2
         id="hero-heading"
         className="ed-title"
         style={{ "--chars": hero.heading.length } as CSSProperties}
       >
         <span>{hero.heading}</span>
-      </h1>
+      </h2>
       <div className="ed-frames">
         {frames.slice(0, middle).map((product) => (
           <Frame key={product.id} product={product} />

@@ -1,5 +1,5 @@
 import { gql } from "@shopify/hydrogen/customer-account";
-import { Link, useNavigation } from "react-router";
+import { Link, useHref, useNavigation } from "react-router";
 
 import { customerAccountContext } from "~/lib/customer-account";
 import { formatPrice } from "~/lib/money";
@@ -137,7 +137,7 @@ function SignIn({ loginFailed }: { loginFailed: boolean }) {
         </p>
       ) : null}
       {/* A plain <a>: the OAuth redirect needs a full page navigation. */}
-      <a href="/account/login" className={`button-primary ${buttonClass}`}>
+      <a href={useHref("/account/login")} className={`button-primary ${buttonClass}`}>
         Sign in
       </a>
     </section>
@@ -147,7 +147,7 @@ function SignIn({ loginFailed }: { loginFailed: boolean }) {
 function LogoutForm() {
   // A plain <form>: the logout redirect needs a full page navigation.
   return (
-    <form method="post" action="/account/logout" className="mt-6">
+    <form method="post" action={useHref("/account/logout")} className="mt-6">
       <button type="submit" className={`button-outline cursor-pointer ${buttonClass}`}>
         Log out
       </button>

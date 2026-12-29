@@ -2,6 +2,9 @@
 @import "@fontsource-variable/bricolage-grotesque";
 @import "@fontsource-variable/figtree";
 @import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/cormorant";
+@import "@fontsource/poppins/400.css";
+@import "@fontsource/poppins/600.css";
 @import "./tokens.css";
 
 /* App-only CSS the frozen core (tokens.css) does not own.

@@ -11,7 +11,7 @@ import {
 } from "@shopify/hydrogen";
 import { useCollection, useCollectionActions, useCollectionForm } from "@shopify/hydrogen/react";
 import { useEffect, useId, useRef, useState, type CSSProperties, type MouseEvent } from "react";
-import { Link, useFetcher, useLocation } from "react-router";
+import { Link, useFetcher, useHref, useLocation } from "react-router";
 
 import { DEFAULT_MONEY_LOCALE, formatPrice } from "~/lib/money";
 
@@ -586,7 +586,7 @@ export function Toolbar({
       <form
         {...formProps()}
         method="get"
-        action={action}
+        action={useHref(action)}
         className="flex min-w-0 items-center gap-2"
       >
         <SearchTermInput />
@@ -637,7 +637,7 @@ export function FacetForm({
   const sort = currentSortValue(state);
 
   return (
-    <form {...formProps()} method="get" action={action}>
+    <form {...formProps()} method="get" action={useHref(action)}>
       <SearchTermInput />
       {sort ? <input type="hidden" name="sort_by" value={sort} /> : null}
       {/* A new collection or a new search term remounts the facets. This cancels a price that

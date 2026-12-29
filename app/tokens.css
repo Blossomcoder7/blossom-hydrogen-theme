@@ -86,6 +86,7 @@
   /* Typography: locked to system-ui for examples. */
   --font-body: "Figtree Variable", system-ui, sans-serif;
   --font-heading: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --font-special: "Cormorant Variable", serif;
 
   /* Easing */
   --ease-ui: cubic-bezier(0.16, 1, 0.3, 1);

@@ -1,30 +1,23 @@
-import type { ReactElement } from "react";
+import { Link } from "react-router";
 
-interface Announcement {
-  content: ReactElement;
-}
+import { CountrySelector } from "./CountrySelector";
 
-// Add announcements as JSX elements here.
-const ANNOUNCEMENTS: Announcement[] = [];
+import "~/header.css";
+
+// Edit the words here.
+const MESSAGE = "New arrivals now in store";
 
 export function AnnouncementBar() {
-  if (ANNOUNCEMENTS.length === 0) return null;
-
   return (
-    <div
-      role="region"
-      aria-label="Announcement"
-      className="bg-on-surface px-margin py-2.5 text-center"
-    >
-      <ul role="list">
-        {ANNOUNCEMENTS.map((announcement, index) => (
-          <AnnouncementBarItem key={index} {...announcement} />
-        ))}
-      </ul>
+    <div role="region" aria-label="Announcement" className="announcement-bar">
+      <div>
+        <CountrySelector />
+        <Link to="/collections">Our collections</Link>
+      </div>
+      <p>{MESSAGE}</p>
+      <div>
+        <Link to="/pages/contact">Contact</Link>
+      </div>
     </div>
   );
-}
-
-function AnnouncementBarItem({ content }: Announcement) {
-  return <li className="type-body-sm text-surface wrap-anywhere">{content}</li>;
 }

@@ -20,6 +20,7 @@ import {
 import { CartAnalyticsTracker, PageViewedTracker } from "~/components/AnalyticsTrackers";
 import { AnnouncementBar } from "~/components/AnnouncementBar";
 import { CartDrawer } from "~/components/CartDrawer";
+import { CountryDrawer } from "~/components/CountrySelector";
 import { Footer } from "~/components/Footer";
 import { Header } from "~/components/Header";
 import { SearchDrawer } from "~/components/SearchDrawer";
@@ -107,6 +108,9 @@ export const loader = withStorefrontRateLimit(async ({ context }: Route.LoaderAr
     shopInfo: layout.shopInfo,
     shopIdentity: resolveShopIdentity(env, layout.shopId),
     currency: layout.currency,
+    navigation: layout.navigation,
+    country: layout.country,
+    countries: layout.countries,
     locale: storefrontClient.locale,
   };
 });
@@ -158,19 +162,19 @@ export default function App({ loaderData }: Route.ComponentProps) {
   const cartRoute = useRouteLoaderData<typeof cartLoader>("routes/cart");
 
   return (
-    // Keeps cart and predictive search requests under the locale's path prefix once the i18n
-    // definition in `lib/shop.ts` serves more than one locale.
+    // Keeps cart and predictive search requests under the locale's path prefix.
     <LocaleProvider locale={loaderData.locale}>
       <CartProvider initialData={cartRoute?.cartData}>
         <SmoothScroll />
         <PageViewedTracker />
         <CartAnalyticsTracker />
         <AnnouncementBar />
-        <Header shopInfo={loaderData.shopInfo} />
+        <Header navigation={loaderData.navigation} />
         <Outlet />
         <Footer shopInfo={loaderData.shopInfo} />
         <CartDrawer />
         <SearchDrawer />
+        <CountryDrawer />
       </CartProvider>
     </LocaleProvider>
   );

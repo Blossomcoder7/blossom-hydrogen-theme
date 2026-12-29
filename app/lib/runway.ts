@@ -1012,7 +1012,7 @@ class SoleneRunway extends HTMLElement {
   }
 
   async flyToCart() {
-    const icon = document.querySelector('header a[href="/cart"]');
+    const icon = document.querySelector('header a[href$="/cart"]');
     const layer = this.layer,
       bag = this.bag;
     const from = bag.getBoundingClientRect();

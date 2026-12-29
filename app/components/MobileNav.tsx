@@ -7,12 +7,18 @@ import {
   openDialogFromLinkClick,
   SEARCH_DRAWER_ID,
 } from "~/lib/cart-drawer";
+import type { NavItem } from "~/lib/navigation";
 
-export function MobileNav() {
+import { CountrySelector } from "./CountrySelector";
+
+const LINK_CLASS =
+  "min-h-touch-target text-on-surface flex items-center rounded-sm text-xl font-normal no-underline hover:opacity-70 motion-safe:transition-opacity";
+
+export function MobileNav({ navigation }: { navigation: readonly NavItem[] }) {
   return (
     <dialog
       id={MOBILE_NAV_DRAWER_ID}
-      className="drawer-right bg-surface text-on-surface"
+      className="drawer-left bg-surface text-on-surface"
       aria-labelledby="mobile-nav-title"
       data-testid="mobile-nav"
       closedby="any"
@@ -40,19 +46,37 @@ export function MobileNav() {
         <div className="flex-1 overflow-y-auto p-4">
           <nav aria-label="Main navigation">
             <ul role="list" className="flex flex-col">
-              <li>
-                <Link
-                  to="/collections"
-                  className="min-h-touch-target text-on-surface flex items-center rounded-sm text-xl font-normal no-underline hover:opacity-70 motion-safe:transition-opacity"
-                  onClick={() => closeMobileNavDrawer()}
-                >
-                  Collections
-                </Link>
-              </li>
+              {navigation.map((item) => (
+                <li key={item.title}>
+                  <Link to={item.to} className={LINK_CLASS} onClick={() => closeMobileNavDrawer()}>
+                    {item.title}
+                  </Link>
+                  {item.columns.map((column) => (
+                    <details key={column.title} className="ps-4">
+                      <summary className="min-h-touch-target flex cursor-pointer items-center">
+                        {column.title}
+                      </summary>
+                      <ul role="list" className="ps-4">
+                        {column.links.map((link) => (
+                          <li key={link.to}>
+                            <Link
+                              to={link.to}
+                              className="min-h-touch-target flex items-center text-inherit no-underline"
+                              onClick={() => closeMobileNavDrawer()}
+                            >
+                              {link.title}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  ))}
+                </li>
+              ))}
               <li>
                 <Link
                   to="/search"
-                  className="min-h-touch-target text-on-surface flex items-center rounded-sm text-xl font-normal no-underline hover:opacity-70 motion-safe:transition-opacity"
+                  className={LINK_CLASS}
                   onClick={(event) => {
                     closeMobileNavDrawer();
                     openDialogFromLinkClick(event, SEARCH_DRAWER_ID);
@@ -62,17 +86,14 @@ export function MobileNav() {
                 </Link>
               </li>
               <li>
-                <Link
-                  to="/account"
-                  className="min-h-touch-target text-on-surface flex items-center rounded-sm text-xl font-normal no-underline hover:opacity-70 motion-safe:transition-opacity"
-                  onClick={() => closeMobileNavDrawer()}
-                >
+                <Link to="/account" className={LINK_CLASS} onClick={() => closeMobileNavDrawer()}>
                   Account
                 </Link>
               </li>
             </ul>
           </nav>
         </div>
+        <CountrySelector className="shrink-0 p-4" />
       </div>
     </dialog>
   );

@@ -16,6 +16,67 @@
 .editorial h2 {
   font-size: clamp(1.75rem, 3vw, 2.75rem);
 }
+.ed-banner h1 {
+    font-family: poppins, sans-serif;
+    letter-spacing: -3px;
+}
+/* ─── Banner: fills the first screen, behind the clear header (4rem and its border) ─── */
+.ed-banner {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - 2rem);
+  margin-top: calc(-4rem - 1px);
+  padding: 6rem clamp(1rem, 1.75vw, 2rem) clamp(1.5rem, 3vw, 3rem);
+  background: radial-gradient(
+      90% 90% at 78% 40%,
+      color-mix(in oklab, var(--color-primary) 60%, #0f0f10),
+      transparent
+    )
+    #0f0f10;
+  color: #fff;
+}
+
+.ed-banner img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Keeps the header and the text readable over any photo. */
+.ed-banner:has(img)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(rgb(0 0 0 / 0.5), transparent 9rem),
+    linear-gradient(to top, rgb(0 0 0 / 0.55), transparent 40%),
+    linear-gradient(to right, rgb(0 0 0 / 0.45), transparent 65%);
+}
+
+.ed-banner h1 {
+  margin-block: auto;
+  font-size: clamp(2.75rem, 4vw, 5rem);
+}
+
+.ed-banner p {
+  max-width: 25em;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+/* The lookbook only slides under the header when it is the first section. */
+.ed-banner + .slr.slr {
+  margin-top: 0;
+}
 
 /* ─── Hero ─── */
 .ed-hero {
@@ -27,7 +88,7 @@
 }
 
 /* Sized by its length so most collection names fill one line on a desktop. */
-.ed-title {
+.editorial .ed-title {
   overflow: clip;
   font-size: clamp(3.25rem, 212vw / var(--chars), min(15rem, 30svh));
   letter-spacing: -0.055em !important;

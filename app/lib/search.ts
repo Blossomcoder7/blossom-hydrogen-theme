@@ -127,7 +127,7 @@ export async function loadSearchPage({
       currencyCode: null,
       totalCount: 0,
       dataSearch: url.searchParams.toString(),
-      origin: url.origin,
+      origin: url.origin + storefrontClient.locale.pathPrefix,
     };
   }
 
@@ -163,6 +163,6 @@ export async function loadSearchPage({
     totalCount: data.search.totalCount,
     hasActiveFilters: browse.filters.length > 0,
     dataSearch: url.searchParams.toString(),
-    origin: url.origin,
+    origin: url.origin + storefrontClient.locale.pathPrefix,
   };
 }
