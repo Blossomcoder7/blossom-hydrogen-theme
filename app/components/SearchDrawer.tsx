@@ -10,9 +10,10 @@ import {
   usePredictiveSearchActions,
   usePredictiveSearchForm,
   ProductView,
+  useLocale,
 } from "@shopify/hydrogen/react";
 import { useRef } from "react";
-import { Link, createPath, useLocation, useNavigate, useResolvedPath } from "react-router";
+import { Link, createPath, useHref, useLocation, useNavigate, useResolvedPath } from "react-router";
 import type { NavigateOptions } from "react-router";
 
 import { SEARCH_DRAWER_ID, closeSearchDrawer } from "~/lib/cart-drawer";
@@ -36,9 +37,11 @@ export function SearchDrawer() {
 /** Closes the drawer and opens the search page with the router. */
 function useOpenSearchPage() {
   const navigate = useNavigate();
+  const { pathPrefix } = useLocale();
   return (url: string, options?: NavigateOptions) => {
     closeSearchDrawer();
-    return navigate(url, options);
+    // The router adds the country prefix that the URL already has.
+    return navigate(url.slice(pathPrefix.length), options);
   };
 }
 
@@ -124,6 +127,7 @@ function SearchSuggestions() {
   const { status, result, term } = state;
   const location = useLocation();
   const resultsUrl = getSearchResultUrl({ baseUrl: SEARCH_PAGE_PATH, term });
+  const resultsHref = useHref(resultsUrl);
   const resultsPath = useResolvedPath(resultsUrl);
   // As a router Link does, replace the history entry for a link to the current URL, so Back
   // does not show the same results again.
@@ -137,7 +141,7 @@ function SearchSuggestions() {
       <SuggestionsBody status={status} result={result} />
       {term.length > 0 ? (
         <a
-          {...getSearchLinkProps(resultsUrl, {
+          {...getSearchLinkProps(resultsHref, {
             onNavigate: (url) => openSearchPage(url, { replace }),
           })}
           className="text-on-surface focus-visible:outline-accent mt-4 inline-flex min-h-11 items-center text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"

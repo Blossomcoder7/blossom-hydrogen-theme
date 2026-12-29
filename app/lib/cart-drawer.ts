@@ -1,4 +1,5 @@
 export const CART_DRAWER_ID = "cart-drawer";
+export const COUNTRY_DRAWER_ID = "country-drawer";
 export const MOBILE_NAV_DRAWER_ID = "mobile-nav-drawer";
 export const SEARCH_DRAWER_ID = "search-drawer";
 

@@ -44,6 +44,6 @@ export async function loadCollectionsPage({
       nodes: [],
       pageInfo: { hasNextPage: false, endCursor: null },
     },
-    origin: url.origin,
+    origin: url.origin + storefrontClient.locale.pathPrefix,
   };
 }

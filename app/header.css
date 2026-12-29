@@ -1,0 +1,615 @@
+/* Announcement bar, header and mega menu. */
+.announcement-bar,
+.site-header {
+  --edge: clamp(1rem, 1.75vw, 2rem);
+  font-family: "Poppins", sans-serif;
+}
+
+/* ─── Announcement bar ─── */
+.announcement-bar {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  min-height: 30px;
+  padding: 0.375rem var(--edge);
+  background: #111;
+  color: #fff;
+  font-size:10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.announcement-bar p {
+  text-align: center;
+}
+
+.announcement-bar > div {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.announcement-bar > div:last-child {
+  justify-content: flex-end;
+}
+
+.announcement-bar > div > a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.announcement-bar > div > a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+/* ─── Country selector ─── */
+.country-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 1.5rem;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  white-space: nowrap;
+}
+
+.country-label:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.country-label svg {
+  width: 0.75em;
+}
+
+/* A full-height sheet of glass, in three layers: clear glass, frost over it that starts a little
+   in from the edge, and the light along the rim. The dialog itself stays clear, so that the
+   layers see the page. */
+.country-drawer {
+  --corner: 0;
+  background: none;
+  box-shadow: none;
+  color: #111;
+  font-family: "Poppins", sans-serif;
+}
+
+@media (min-width: 480px) {
+  .country-drawer {
+    --corner: 2rem 0 0 2rem;
+  }
+}
+
+.country-drawer[open]::backdrop {
+  background: rgb(0 0 0 / 0.22);
+}
+
+.country-drawer::before,
+.country-drawer::after,
+.country-drawer-body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--corner);
+  pointer-events: none;
+}
+
+.country-drawer::before,
+.country-drawer::after {
+  z-index: -1;
+}
+
+.country-drawer::before {
+  background: rgb(255 255 255 / 0.16);
+  backdrop-filter: blur(3px) saturate(1.8) brightness(1.12);
+}
+
+.country-drawer::after {
+  background:
+    radial-gradient(120% 40% at 0 0, rgb(255 255 255 / 0.5), transparent 70%),
+    linear-gradient(160deg, rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.48) 45%, rgb(255 255 255 / 0.64));
+  backdrop-filter: blur(24px) saturate(2);
+  mask-image: linear-gradient(to right, transparent 0.375rem, #000 1.5rem);
+}
+
+.country-drawer-body::before {
+  box-shadow:
+    inset 1.5px 1px 0 rgb(255 255 255 / 0.95),
+    inset 0 -1px 0 rgb(255 255 255 / 0.6),
+    inset 8px 0 14px -8px rgb(255 255 255 / 0.9),
+    inset 22px 0 26px -22px rgb(17 17 17 / 0.22);
+}
+
+.country-drawer-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.country-drawer header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.75rem 1.25rem 1.25rem 1.75rem;
+}
+
+.country-drawer h2 {
+  font-size: 1.5rem;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+.country-drawer header p {
+  margin-top: 0.25rem;
+  font-size: 0.8125rem;
+}
+
+/* Smaller pieces of the same glass. */
+.country-drawer-close,
+.country-drawer form,
+.country-drawer [aria-current] {
+  border: 1px solid rgb(255 255 255 / 0.8);
+  background: rgb(255 255 255 / 0.5);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 4px 14px -6px rgb(17 17 17 / 0.25);
+}
+
+.country-drawer-close {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.country-drawer-close:hover {
+  background: rgb(255 255 255 / 0.9);
+}
+
+.country-drawer form {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 1.25rem 0.75rem 1.75rem;
+  padding-inline: 1.125rem;
+  border-radius: 999px;
+}
+
+.country-drawer form:focus-within {
+  background: rgb(255 255 255 / 0.85);
+  outline: 2px solid #111;
+  outline-offset: 1px;
+}
+
+.country-drawer input {
+  flex: 1;
+  min-width: 0;
+  height: 3rem;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  font-size: 1rem;
+}
+
+.country-drawer input::placeholder {
+  color: rgb(17 17 17 / 0.75);
+}
+
+.country-drawer-empty {
+  padding: 1rem 1.75rem;
+  overflow-wrap: anywhere;
+}
+
+.country-drawer ul {
+  flex: 1;
+  min-height: 0;
+  padding: 0.5rem 0.75rem 2rem 1.25rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(17 17 17 / 0.3) transparent;
+  mask-image: linear-gradient(transparent, #000 0.75rem, #000 calc(100% - 2.5rem), transparent);
+}
+
+.country-drawer li a {
+  display: grid;
+  grid-template-columns: 1.75rem 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding: 0.5rem 1rem 0.5rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 1.125rem;
+  color: inherit;
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+
+.country-drawer li a > :first-child {
+  font-size: 1.375rem;
+  line-height: 1;
+}
+
+.country-drawer li a > :last-child {
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+}
+
+.country-drawer li a:hover {
+  background: rgb(255 255 255 / 0.6);
+}
+
+.country-drawer [aria-current] {
+  margin-block-end: 0.5rem;
+  font-weight: 600;
+}
+
+.country-drawer :is(a, button):focus-visible {
+  outline: 2px solid #111;
+  outline-offset: -2px;
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .country-drawer::before {
+    background: rgb(255 255 255 / 0.9);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .country-drawer::before {
+    background: #fff;
+    backdrop-filter: none;
+  }
+
+  .country-drawer::after {
+    display: none;
+  }
+}
+
+/* ─── Header: clear at the top of the page, white once hovered, opened or scrolled ─── */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid rgb(17 17 17 / 0.14);
+  color: #111;
+  transition: background-color 0.3s;
+}
+
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #fff;
+}
+
+.site-header:is(:hover, :focus-within, [data-open]) {
+  background: #fff;
+}
+
+.site-header-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 4rem;
+  padding-inline: var(--edge);
+}
+
+.site-header-menu {
+  display: flex;
+  gap: clamp(0.875rem, 1.4vw, 1.5rem);
+}
+
+.site-header-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 4rem;
+  color: inherit;
+  cursor: pointer;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.site-header-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 1.125rem;
+  height: 1px;
+  background: currentColor;
+  scale: 0 1;
+  transform-origin: 0 50%;
+}
+
+.site-header-link:is(:hover, [aria-expanded="true"])::after {
+  scale: 1;
+}
+
+.site-header-link svg {
+  width: 0.75rem;
+}
+
+.site-header-link[aria-expanded="true"] svg {
+  rotate: 180deg;
+}
+
+.site-header-logo {
+  color: inherit;
+  font-size: 1.75rem;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: lowercase;
+}
+
+.site-header-tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.site-header-tools .country-label {
+  margin-inline-end: 0.75rem;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.site-header-tools > a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.site-header-tools > a:last-of-type {
+  margin-inline-end: -0.75rem;
+}
+
+.site-header-tools img {
+  width: 1.375rem;
+}
+
+.site-header-count {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.125rem;
+  min-width: 1.125rem;
+  padding-inline: 0.25rem;
+  border-radius: 999px;
+  background: #111;
+  color: #fff;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.125rem;
+  text-align: center;
+}
+
+.site-header :is(a, button):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ─── Mega menu ─── */
+.mega-menu {
+  position: absolute;
+  inset: 100% 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 1rem;
+  max-height: calc(100svh - 4rem);
+  padding: 1.75rem var(--edge) 2rem;
+  overflow-y: auto;
+  border-top: 1px solid rgb(17 17 17 / 0.1);
+  background: #fff;
+  clip-path: inset(0 0 100%);
+  visibility: hidden;
+}
+
+.mega-menu[data-open] {
+  clip-path: inset(0);
+  visibility: visible;
+}
+
+.mega-menu-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 2rem 1rem;
+  align-content: start;
+}
+
+.mega-menu-columns a {
+  display: inline-block;
+  padding-block: 0.375rem;
+  color: inherit;
+  font-size: 0.875rem;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.mega-menu-columns a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.mega-menu-columns .mega-menu-heading {
+  margin-block-end: 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.mega-menu-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 3 / 4;
+  max-height: calc(100svh - 9rem);
+  padding: 1rem;
+  overflow: hidden;
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+}
+
+.mega-menu-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mega-menu-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgb(0 0 0 / 0.38);
+}
+
+.mega-menu-card span {
+  position: relative;
+  z-index: 1;
+}
+
+.mega-menu-card-label {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.mega-menu-card-title {
+  font-size: clamp(1.25rem, 1.9vw, 1.75rem);
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+@media (min-width: 48rem) {
+  .announcement-bar {
+    grid-template-columns: 1fr auto 1fr;
+  }
+}
+
+/* On a phone, both of these are in the menu. */
+@media (width < 48rem) {
+  .announcement-bar > div,
+  .site-header-tools .site-header-account {
+    display: none;
+  }
+}
+
+/* The white fades in over the first stretch of scrolling. Without scroll timelines it stays, softened. */
+@supports not (animation-timeline: scroll()) {
+  .site-header::before {
+    opacity: 0.8;
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  .site-header::before {
+    animation: header-fill linear both;
+    animation-timeline: scroll();
+    animation-range: 2rem 8rem;
+  }
+
+  /* Over the homepage banner the header is white until its own white has faded in. */
+  .site-header:has(+ main > .ed-banner):not(:hover, :focus-within, [data-open]) {
+    border-color: rgb(255 255 255 / 0.2);
+  }
+
+  .site-header:has(+ main > .ed-banner):not(:hover, :focus-within, [data-open])
+    :is(.site-header-row, .site-header-row .button-icon) {
+    animation: header-ink linear both;
+    animation-timeline: scroll();
+    animation-range: 2rem 8rem;
+  }
+
+  .site-header:has(+ main > .ed-banner):not(:hover, :focus-within, [data-open])
+    :is(.site-header-row img, .site-header-count) {
+    animation: header-icons linear both;
+    animation-timeline: scroll();
+    animation-range: 2rem 8rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-header-link::after {
+    transition: scale 0.35s var(--ease-ui);
+  }
+
+  .site-header-link svg {
+    transition: rotate 0.25s;
+  }
+
+  .mega-menu {
+    transition:
+      clip-path 0.45s var(--ease-ui),
+      visibility 0s 0.45s;
+  }
+
+  .mega-menu[data-open] {
+    transition:
+      clip-path 0.45s var(--ease-ui),
+      visibility 0s;
+  }
+
+  .mega-menu-card img {
+    transition: scale 0.9s var(--ease-ui);
+  }
+
+  .mega-menu-card:hover img {
+    scale: 1.05;
+  }
+}
+
+@keyframes header-fill {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Switches at once, as soon as the white behind is light enough: a slow fade would meet it in grey. */
+@keyframes header-ink {
+  0%,
+  42% {
+    color: #fff;
+  }
+
+  42.1%,
+  100% {
+    color: #111;
+  }
+}
+
+@keyframes header-icons {
+  0%,
+  42% {
+    filter: invert(1);
+  }
+
+  42.1%,
+  100% {
+    filter: none;
+  }
+}

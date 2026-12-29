@@ -2,10 +2,13 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 
 import { useCart } from "~/lib/cart";
-import { CART_DRAWER_ID, openDialogFromLinkClick } from "~/lib/cart-drawer";
-import type { StorefrontShop } from "~/lib/storefront-shop";
+import { CART_DRAWER_ID, openDialogFromLinkClick, SEARCH_DRAWER_ID } from "~/lib/cart-drawer";
+import type { NavItem } from "~/lib/navigation";
 
+import { CountrySelector } from "./CountrySelector";
 import { MobileNav, MobileNavTrigger } from "./MobileNav";
+
+import "~/header.css";
 
 function cartCountLabel(count: number) {
   return count === 1 ? "Cart (1 item)" : `Cart (${count} items)`;
@@ -42,45 +45,168 @@ function useCartCountAnnouncement(totalQuantity: number, loading: boolean): stri
   return changed ? liveCartCountLabel(totalQuantity) : "";
 }
 
-export function Header({ shopInfo }: { shopInfo: StorefrontShop }) {
+const hasPanel = (item: NavItem) => item.columns.length > 0 || item.cards.length > 0;
+
+export function Header({ navigation }: { navigation: readonly NavItem[] }) {
   const totalQuantity = useCart((state) => state.data.totalQuantity);
   // During the first load the count covers only changes made so far, so show none.
   const loading = useCart((state) => state.loading);
   const cartCountAnnouncement = useCartCountAnnouncement(totalQuantity, loading);
 
+  const [openIndex, setOpenIndex] = useState(-1);
+  const close = () => setOpenIndex(-1);
+
   return (
-    // Tinted like the runway, so it looks see-through there and stays readable over everything else.
-    <header className="sticky top-0 z-40 border-b border-[#111113]/16 bg-[#e5e5ea]/80 font-[Archivo_Variable] text-[#111113] backdrop-blur-md">
-      <div className="flex h-16 items-center justify-between px-[clamp(16px,2.6vw,44px)]">
-        <Link
-          to="/"
-          className="focus-visible:outline-accent text-[25px] leading-none font-extrabold text-inherit uppercase no-underline [font-stretch:75%] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
-        >
+    <header
+      className="site-header"
+      data-open={openIndex >= 0 || undefined}
+      onPointerLeave={(event) => {
+        if (event.pointerType === "mouse") close();
+      }}
+      onBlur={(event) => {
+        // Focus moved to something outside the header, not to nothing (a click on plain text).
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) close();
+      }}
+      onKeyDown={(event) => {
+        if (event.key !== "Escape" || openIndex < 0) return;
+        event.currentTarget.querySelector<HTMLElement>("[aria-expanded=true]")?.focus();
+        close();
+      }}
+    >
+      <div className="site-header-row">
+        <div className="lg:hidden">
+          <MobileNavTrigger />
+        </div>
+        <nav aria-label="Main navigation" className="max-lg:hidden">
+          <ul role="list" className="site-header-menu">
+            {navigation.map((item, index) => (
+              <li
+                key={item.title}
+                onPointerEnter={(event) => {
+                  if (event.pointerType === "mouse") setOpenIndex(hasPanel(item) ? index : -1);
+                }}
+              >
+                {hasPanel(item) ? (
+                  <button
+                    type="button"
+                    className="site-header-link"
+                    aria-expanded={openIndex === index}
+                    aria-controls={`mega-menu-${index}`}
+                    onClick={(event) => {
+                      // A mouse has already opened it by hovering, so its click must not close it.
+                      const byMouse =
+                        "pointerType" in event.nativeEvent &&
+                        event.nativeEvent.pointerType === "mouse";
+                      setOpenIndex(!byMouse && openIndex === index ? -1 : index);
+                    }}
+                  >
+                    {item.title}
+                    <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" aria-hidden="true">
+                      <path d="M1.5 4 6 8.5 10.5 4" />
+                    </svg>
+                  </button>
+                ) : (
+                  <Link to={item.to} className="site-header-link">
+                    {item.title}
+                  </Link>
+                )}
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <Link to="/" className="site-header-logo">
           Blossom
         </Link>
 
-        <div className="flex items-center gap-4">
+        <div className="site-header-tools">
+          <CountrySelector className="max-xl:hidden" />
+          <Link
+            to="/search"
+            aria-label="Search"
+            aria-controls={SEARCH_DRAWER_ID}
+            aria-haspopup="dialog"
+            data-testid="search-trigger"
+            onClick={(event) => openDialogFromLinkClick(event, SEARCH_DRAWER_ID)}
+          >
+            <img src="/icons/icon-search.svg" alt="" aria-hidden="true" />
+          </Link>
+          <Link to="/account" aria-label="Account" className="site-header-account">
+            <img src="/icons/icon-user.svg" alt="" aria-hidden="true" />
+          </Link>
           <Link
             to="/cart"
-            className="min-h-touch-target focus-visible:outline-accent inline-flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.08em] text-inherit uppercase no-underline [font-stretch:125%] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
             aria-label={loading ? "Cart" : cartCountLabel(totalQuantity)}
             aria-controls={CART_DRAWER_ID}
             aria-haspopup="dialog"
             data-testid="cart-trigger"
             onClick={(event) => openDialogFromLinkClick(event, CART_DRAWER_ID)}
           >
-            Bag
-            <span className="grid h-[22px] min-w-[22px] place-items-center bg-[#a3201b] px-1 tracking-normal text-white">
-              {loading ? "" : displayCount(totalQuantity)}
-            </span>
+            <img src="/icons/icon-cart.svg" alt="" aria-hidden="true" />
+            {!loading && totalQuantity > 0 ? (
+              <span className="site-header-count">{displayCount(totalQuantity)}</span>
+            ) : null}
           </Link>
-          <MobileNavTrigger />
           <span aria-live="polite" aria-atomic="true" className="sr-only">
             {cartCountAnnouncement}
           </span>
         </div>
       </div>
-      <MobileNav />
+
+      {navigation.map((item, index) =>
+        hasPanel(item) ? (
+          <MegaMenu
+            key={item.title}
+            id={`mega-menu-${index}`}
+            item={item}
+            open={openIndex === index}
+            onNavigate={close}
+          />
+        ) : null,
+      )}
+      <MobileNav navigation={navigation} />
     </header>
+  );
+}
+
+function MegaMenu({
+  id,
+  item,
+  open,
+  onNavigate,
+}: {
+  id: string;
+  item: NavItem;
+  open: boolean;
+  onNavigate: () => void;
+}) {
+  return (
+    <div id={id} className="mega-menu" data-open={open || undefined} inert={!open}>
+      <div className="mega-menu-columns">
+        {item.columns.map((column) => (
+          <div key={column.title}>
+            <Link to={column.to} className="mega-menu-heading" onClick={onNavigate}>
+              {column.title}
+            </Link>
+            <ul role="list">
+              {column.links.map((link) => (
+                <li key={link.to}>
+                  <Link to={link.to} onClick={onNavigate}>
+                    {link.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      {item.cards.slice(0, 2).map((card) => (
+        <Link key={card.to} to={card.to} className="mega-menu-card" onClick={onNavigate}>
+          <img src={card.image.url} alt="" loading="lazy" />
+          <span className="mega-menu-card-label font-special">{card.label}</span>
+          <span className="mega-menu-card-title">{card.title}</span>
+        </Link>
+      ))}
+    </div>
   );
 }

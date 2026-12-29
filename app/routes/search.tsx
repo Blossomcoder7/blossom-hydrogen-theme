@@ -1,7 +1,7 @@
 import { AnalyticsEvent, getSortByValue, withStorefrontRateLimit } from "@shopify/hydrogen";
 import { CollectionProvider, useCollection, useCollectionForm } from "@shopify/hydrogen/react";
 import { useEffect, useState } from "react";
-import { Link, useLocation, useNavigate, useNavigation, useSearchParams } from "react-router";
+import { Link, useHref, useLocation, useNavigate, useNavigation, useSearchParams } from "react-router";
 
 import {
   ActiveFilterChips,
@@ -123,7 +123,7 @@ function SearchHeader({ term }: { term: string }) {
       <h1 className="type-display text-on-surface mb-6">Search</h1>
       <form
         {...formProps()}
-        action="/search"
+        action={useHref("/search")}
         method="get"
         role="search"
         aria-label="Search"

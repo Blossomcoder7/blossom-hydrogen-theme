@@ -1,7 +1,9 @@
+import { matchLocale } from "@shopify/hydrogen";
 import { createRequestHandler, RouterContextProvider } from "react-router";
 import * as serverBuild from "virtual:react-router/server-build";
 
 import { envContext } from "~/lib/env";
+import { i18n } from "~/lib/shop";
 import { cacheContext, waitUntilContext } from "~/lib/worker-context";
 
 /**
@@ -33,7 +35,14 @@ export default {
       routerContext.set(cacheContext, await caches.open("hydrogen-v1"));
       routerContext.set(waitUntilContext, executionContext.waitUntil.bind(executionContext));
 
-      const handleRequest = createRequestHandler(serverBuild, process.env.NODE_ENV);
+      // Routes and links stay prefix-free: the router strips and adds the country prefix.
+      // The router fetches a country's home page as `/en-ca.data`.
+      const publicPath = url.pathname.replace(/\.data$/, "");
+      const basename = matchLocale(publicPath, i18n).pathPrefix || "/";
+      const handleRequest = createRequestHandler(
+        { ...serverBuild, basename },
+        process.env.NODE_ENV,
+      );
       return handleRequest(request, routerContext);
     } catch (error) {
       console.error(error);

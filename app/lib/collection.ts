@@ -113,6 +113,6 @@ export async function loadCollectionPage({
     pageInfo: data.collection.products.pageInfo,
     currencyCode: data.localization.country.currency.isoCode,
     dataSearch: url.searchParams.toString(),
-    origin: url.origin,
+    origin: url.origin + storefrontClient.locale.pathPrefix,
   };
 }

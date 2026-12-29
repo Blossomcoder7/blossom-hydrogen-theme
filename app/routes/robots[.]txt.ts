@@ -10,8 +10,12 @@ Disallow: /discount/
 Disallow: /api/
 Disallow: /__shopify
 Disallow: /search
-Disallow: /collections/*sort_by*
-Disallow: /collections/*filter*&*filter*
+Disallow: /*/cart
+Disallow: /*/account
+Disallow: /*/search
+Disallow: /*/api/
+Disallow: /*collections/*sort_by*
+Disallow: /*collections/*filter*&*filter*
 
 # Google AdsBot ignores the "*" group and follows only groups that name it.
 User-agent: adsbot-google
@@ -19,6 +23,9 @@ Disallow: /cart
 Disallow: /account
 Disallow: /checkout
 Disallow: /search
+Disallow: /*/cart
+Disallow: /*/account
+Disallow: /*/search
 `;
 
 export function loader({ request }: Route.LoaderArgs) {
