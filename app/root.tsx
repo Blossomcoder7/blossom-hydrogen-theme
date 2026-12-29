@@ -24,6 +24,7 @@ import { CountryDrawer } from "~/components/CountrySelector";
 import { Footer } from "~/components/Footer";
 import { Header } from "~/components/Header";
 import { SearchDrawer } from "~/components/SearchDrawer";
+import { SITE_LOADER_SCRIPT, SiteLoader } from "~/components/SiteLoader";
 import { SmoothScroll } from "~/components/SmoothScroll";
 import { CartProvider } from "~/lib/cart";
 import { cartHandlers } from "~/lib/cart-handlers";
@@ -122,10 +123,15 @@ export function Layout({ children }: { children: ReactNode }) {
   const rootData = useRouteLoaderData<typeof loader>("root");
 
   return (
-    <html lang={rootData ? getHtmlLang(rootData.locale.language) : "en"}>
+    // The loader script marks this element before React starts.
+    <html
+      lang={rootData ? getHtmlLang(rootData.locale.language) : "en"}
+      suppressHydrationWarning
+    >
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: SITE_LOADER_SCRIPT }} />
         {rootData ? (
           <ShopifyScripts
             nonce={nonce}
@@ -165,6 +171,7 @@ export default function App({ loaderData }: Route.ComponentProps) {
     // Keeps cart and predictive search requests under the locale's path prefix.
     <LocaleProvider locale={loaderData.locale}>
       <CartProvider initialData={cartRoute?.cartData}>
+        <SiteLoader />
         <SmoothScroll />
         <PageViewedTracker />
         <CartAnalyticsTracker />

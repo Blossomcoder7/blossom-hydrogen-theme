@@ -17,9 +17,7 @@
   background: var(--tone);
   color: var(--ink);
   font:
-    400 14px/1.45 "Archivo Variable",
-    "Helvetica Neue",
-    Arial,
+    400 14px/1.45 "Poppins",
     sans-serif;
   letter-spacing: normal;
   text-align: left;
@@ -104,8 +102,7 @@
 
 .slr.slr .rw-label {
   font-size: 11px;
-  font-weight: 600;
-  font-stretch: 125%;
+  font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -294,10 +291,9 @@
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
-  font-size: clamp(13px, 1.08vw, 17px);
-  font-weight: 650;
-  font-stretch: 84%;
-  line-height: 1.15;
+  font-size: clamp(12px, 0.85vw, 15px);
+  font-weight: 500;
+  line-height: 1.3;
 }
 .slr.slr .rw-text {
   min-height: 0;
@@ -318,8 +314,7 @@
   gap: 7px;
   align-items: baseline;
   margin-top: 6px;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 12px;
 }
 .slr.slr .rw-price s {
   font-size: 11px;
@@ -340,8 +335,7 @@
   padding: 0 4px;
   border: 1px solid rgba(17, 17, 19, 0.16);
   font-size: 10px;
-  font-weight: 600;
-  font-stretch: 112%;
+  font-weight: 500;
   transition:
     background 0.2s,
     color 0.2s;
@@ -378,8 +372,7 @@
   background: var(--ink);
   color: #fff;
   font-size: 11px;
-  font-weight: 650;
-  font-stretch: 125%;
+  font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   transition:
@@ -432,8 +425,7 @@
   background: var(--accent);
   color: #fff;
   font-size: 10px;
-  font-weight: 650;
-  font-stretch: 125%;
+  font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   pointer-events: none;
@@ -477,7 +469,7 @@
   padding: 7px 13px;
   background: #fff;
   color: var(--ink);
-  font-weight: 650;
+  font-weight: 500;
 }
 
 /* ───── scrolling the page turns the models: the section stays put meanwhile ───── */

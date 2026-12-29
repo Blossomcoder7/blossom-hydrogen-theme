@@ -29,26 +29,78 @@
   min-height: calc(100svh - 2rem);
   margin-top: calc(-4rem - 1px);
   padding: 6rem clamp(1rem, 1.75vw, 2rem) clamp(1.5rem, 3vw, 3rem);
-  background: radial-gradient(
-      90% 90% at 78% 40%,
-      color-mix(in oklab, var(--color-primary) 60%, #0f0f10),
-      transparent
-    )
-    #0f0f10;
+  background: #0f0f10;
   color: #fff;
 }
 
-.ed-banner img {
+.ed-banner-stage {
   position: absolute;
   inset: 0;
   z-index: -2;
+  overflow: hidden;
+}
+
+.ed-banner-slide {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+
+.ed-banner-slide[data-state] {
+  visibility: visible;
+}
+
+.ed-banner-slide[data-state="current"] {
+  z-index: 1;
+}
+
+.ed-banner-slide picture {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #1b1b1c;
+}
+
+.ed-banner-slide img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .ed-banner-slide[data-enter] picture {
+    animation: banner-slide 1.3s cubic-bezier(0.65, 0, 0.15, 1) calc(var(--copy) * 0.12s) both;
+  }
+}
+
+@keyframes banner-slide {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+.ed-banner-toggle {
+  position: absolute;
+  right: clamp(0.5rem, 1.25vw, 1.5rem);
+  bottom: clamp(0.75rem, 2.25vw, 2.25rem);
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  cursor: pointer;
+}
+
+.ed-banner-toggle svg {
+  width: 1rem;
+}
+
+.ed-banner-toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+
 /* Keeps the header and the text readable over any photo. */
-.ed-banner:has(img)::before {
+.ed-banner::before {
   content: "";
   position: absolute;
   inset: 0;
