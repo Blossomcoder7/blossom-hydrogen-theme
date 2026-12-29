@@ -171,7 +171,7 @@ export default function App({ loaderData }: Route.ComponentProps) {
     // Keeps cart and predictive search requests under the locale's path prefix.
     <LocaleProvider locale={loaderData.locale}>
       <CartProvider initialData={cartRoute?.cartData}>
-        <SiteLoader />
+        {/* <SiteLoader /> */}
         <SmoothScroll />
         <PageViewedTracker />
         <CartAnalyticsTracker />
