@@ -1,4 +1,9 @@
-import { getSupportedLocales, gql, type StorefrontApi, type StorefrontClient } from "@shopify/hydrogen";
+import {
+  getSupportedLocales,
+  gql,
+  type StorefrontApi,
+  type StorefrontClient,
+} from "@shopify/hydrogen";
 
 import type { Country } from "~/lib/countries";
 import { buildNavigation, type NavItem } from "~/lib/navigation";
@@ -106,6 +111,7 @@ type RootLayoutLoaderData = {
   // so the bootstrap needs it up front.
   currency: string;
   navigation: NavItem[];
+  collections: { handle: string; title: string }[];
   country: Country;
   countries: Country[];
 };
@@ -133,6 +139,8 @@ export async function loadRootLayout(
     shopInfo: normalizeStorefrontShop(shop),
     currency: localization.country.currency.isoCode,
     navigation: buildNavigation(layoutResult.data),
+    // Shopify's built-in "Home page" collection is not one to browse.
+    collections: layoutResult.data.collections.nodes.filter(({ handle }) => handle !== "frontpage"),
     country: localization.country,
     countries: localization.availableCountries
       .filter(({ isoCode }) => servedCountries.has(isoCode))

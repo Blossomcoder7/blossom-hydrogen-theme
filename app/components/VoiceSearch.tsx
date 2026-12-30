@@ -37,7 +37,8 @@ const canShareMicrophone = () =>
 export function VoiceSearch({ onTerm }: { onTerm: (term: string) => void }) {
   const [supported, setSupported] = useState(false);
   const [listening, setListening] = useState(false);
-  const [used, setUsed] = useState(false);
+  // How much wider the field is than the 350px one the glow is drawn for. 0 until first used.
+  const [stretch, setStretch] = useState(0);
   const [stream, setStream] = useState<MediaStream | null>(null);
   const [error, setError] = useState("");
   const button = useRef<HTMLButtonElement>(null);
@@ -112,7 +113,7 @@ export function VoiceSearch({ onTerm }: { onTerm: (term: string) => void }) {
       setStream(null);
     };
     setError("");
-    setUsed(true);
+    setStretch((button.current?.parentElement?.offsetWidth ?? 350) / 350);
     setListening(true);
     session.start();
   }
@@ -121,13 +122,16 @@ export function VoiceSearch({ onTerm }: { onTerm: (term: string) => void }) {
 
   return (
     <>
-      {used ? (
+      {stretch ? (
         <Suspense fallback={null}>
           <VoiceBeam
             className="pointer-events-none"
             style={{ position: "absolute", inset: 0, zIndex: -1 }}
             aria-hidden="true"
-            theme="light"
+            theme="dark"
+            glowWidth={stretch}
+            lobeSpacing={stretch}
+            rangeWidth={stretch}
             active={listening}
             stream={stream}
             level={() => level.current}
@@ -139,7 +143,7 @@ export function VoiceSearch({ onTerm }: { onTerm: (term: string) => void }) {
       <button
         ref={button}
         type="button"
-        className="button-icon focus-visible:outline-accent absolute end-0 top-0 inline-flex size-11 cursor-pointer items-center justify-center rounded focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2"
+        className="button-icon focus-visible:outline-accent absolute end-2.5 top-1/2 inline-flex -translate-y-1/2 size-11 cursor-pointer items-center justify-center rounded focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2"
         aria-label="Search by voice"
         aria-pressed={listening}
         onClick={() => (listening ? recognition.current?.stop() : listen())}
