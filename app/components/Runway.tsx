@@ -1,6 +1,7 @@
 import { useEffect, type CSSProperties, type DetailedHTMLProps, type HTMLAttributes } from "react";
 import { Link } from "react-router";
 
+import { ButtonMetal } from "~/components/ButtonMetal";
 import { useCart } from "~/lib/cart";
 import { formatCents, type RunwayLook, type RunwayPiece } from "~/lib/runway-looks";
 
@@ -134,6 +135,7 @@ function Look({ look, currency, hidden }: { look: RunwayLook; currency: string; 
         ))}
       </ul>
       <button type="button" className="rw-all">
+        <ButtonMetal />
         <span data-label data-cart-label="Add to cart">
           Complete the look
         </span>

@@ -12,6 +12,7 @@ import { ProductView, ShopPayButton } from "@shopify/hydrogen/react";
 import { useEffect, useMemo, useState, type MouseEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 
+import { ButtonMetal } from "~/components/ButtonMetal";
 import { ProductCard, PRODUCT_CARD_FRAGMENT } from "~/components/ProductCard";
 import { openCartDrawer } from "~/lib/cart-drawer";
 import { formatPrice, salePercent } from "~/lib/money";
@@ -650,6 +651,7 @@ function AddToCart({
           disabled={!addable || pending}
           data-testid="add-to-cart"
         >
+          <ButtonMetal />
           {buttonText}
         </button>
       </form>
@@ -659,7 +661,7 @@ function AddToCart({
             variants={[{ id: selectedVariant.id, quantity }]}
             disabled={!addable || pending}
             width="100%"
-            borderRadius="8px"
+            borderRadius="9999px"
           />
         </div>
       ) : null}

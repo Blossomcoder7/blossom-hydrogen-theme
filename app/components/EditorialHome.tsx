@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from "react";
 import { Link } from "react-router";
 
+import { ButtonMetal } from "~/components/ButtonMetal";
 import type { ProductCardData } from "~/components/ProductCard";
 import type { HomeHeroData } from "~/lib/home-hero";
 import { formatPrice } from "~/lib/money";
@@ -42,7 +43,8 @@ export function EditorialHero({
         {hero.description ? (
           <p className="max-w-prose wrap-anywhere whitespace-pre-line">{hero.description}</p>
         ) : null}
-        <Link to={hero.to} className="ed-button">
+        <Link to={hero.to} className="button-primary">
+          <ButtonMetal />
           Shop now
         </Link>
       </div>

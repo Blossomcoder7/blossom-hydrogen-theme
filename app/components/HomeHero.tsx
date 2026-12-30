@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
 import { Link } from "react-router";
 
+import { ButtonMetal } from "~/components/ButtonMetal";
 import type { HomeHeroData } from "~/lib/home-hero";
 
 const WORDMARK = ["Blossom", "Products"];
@@ -64,6 +65,7 @@ export function HomeHero({ hero }: { hero: HomeHeroData }) {
           to={hero.to}
           className="rounded-button button-primary focus-visible:outline-accent inline-flex h-12 shrink-0 items-center justify-center px-7 text-sm font-medium no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 motion-safe:transition-transform motion-safe:active:scale-[0.97]"
         >
+          <ButtonMetal />
           Shop the collection
         </Link>
       </motion.div>
