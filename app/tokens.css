@@ -38,16 +38,16 @@
      ~40%, ease the hue a touch. Tracks --color-primary automatically. */
   --color-accent: oklch(from var(--color-primary) calc(l + 0.17) calc(c * 0.39) calc(h - 9));
 
-  /* Button variants — every brand button maps onto the interactive ramp, so
-     they share one hover/active definition rather than re-deriving shades. */
-  --color-button-primary: var(--color-interactive);
-  --color-button-primary-hover: var(--color-interactive-hover);
-  --color-button-primary-active: var(--color-interactive-active);
-  --color-button-primary-text: var(--color-interactive-text);
+  /* Buttons — one near-black pill across the site. Its shape and arrow are in
+     app.css; .button-light turns it white for use on photos. */
+  --color-button-primary: #111;
+  --color-button-primary-hover: #333;
+  --color-button-primary-active: #000;
+  --color-button-primary-text: #fff;
   --color-button-secondary: var(--color-surface-secondary);
   --color-button-secondary-text: var(--color-on-surface);
-  --color-button-outline-border: var(--color-interactive);
-  --color-button-outline-text: var(--color-interactive);
+  --color-button-outline-border: var(--color-button-primary);
+  --color-button-outline-text: var(--color-button-primary);
   /* Shop Pay brand button — mirrors the fixed branding of Hydrogen's
      ShopPayButton rendered in the live app, so the reference shows the
      same purple accelerated-checkout action. */
@@ -78,7 +78,7 @@
   --radius-sm: 0.25rem;
   --radius: 0.5rem;
   --radius-lg: 0.75rem;
-  --radius-button: 0.5rem;
+  --radius-button: 9999px;
   --radius-card: 0;
   --radius-input: 0.5rem;
   --radius-badge: 9999px;

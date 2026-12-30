@@ -2,6 +2,7 @@ import { withStorefrontRateLimit } from "@shopify/hydrogen";
 import { ShopPayButton } from "@shopify/hydrogen/react";
 import { useEffect } from "react";
 
+import { ButtonMetal } from "~/components/ButtonMetal";
 import { publishCartViewed } from "~/components/AnalyticsTrackers";
 import { CartLineItem } from "~/components/CartDrawer";
 import { useCart } from "~/lib/cart";
@@ -69,11 +70,12 @@ export default function CartRoute() {
             </p>
             {cart.checkoutUrl ? (
               <div className="mt-4 grid gap-3">
-                <ShopPayButton width="100%" borderRadius="8px" />
+                <ShopPayButton width="100%" borderRadius="9999px" />
                 <a
                   href={cart.checkoutUrl}
                   className="rounded-button button-primary focus-visible:outline-accent inline-flex h-11 w-full items-center justify-center gap-2 px-4 text-sm font-medium no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 motion-safe:transition-[color,background-color,border-color,transform] motion-safe:active:scale-[0.97]"
                 >
+                  <ButtonMetal />
                   Checkout
                 </a>
               </div>

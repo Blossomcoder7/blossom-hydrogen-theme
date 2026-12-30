@@ -16,6 +16,7 @@ import { useRef } from "react";
 import { Link, createPath, useHref, useLocation, useNavigate, useResolvedPath } from "react-router";
 import type { NavigateOptions } from "react-router";
 
+import { VoiceSearch } from "~/components/VoiceSearch";
 import { SEARCH_DRAWER_ID, closeSearchDrawer } from "~/lib/cart-drawer";
 import { formatPrice } from "~/lib/money";
 import { describeSuggestions } from "~/lib/predictive-search";
@@ -47,7 +48,7 @@ function useOpenSearchPage() {
 
 function SearchDialog() {
   const openSearchPage = useOpenSearchPage();
-  const { clear } = usePredictiveSearchActions();
+  const { clear, search } = usePredictiveSearchActions();
   const { formProps, register } = usePredictiveSearchForm();
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -73,7 +74,7 @@ function SearchDialog() {
           </h2>
           <form
             {...formProps({
-              className: "relative flex-1",
+              className: "relative isolate flex-1",
               "aria-labelledby": TITLE_ID,
               onNavigate: openSearchPage,
             })}
@@ -93,7 +94,8 @@ function SearchDialog() {
                 id: INPUT_ID,
                 placeholder: "Search",
                 "aria-controls": RESULTS_ID,
-                className: "h-11 w-full ps-10",
+                // Clear, because the voice glow is behind the field.
+                className: "h-11 w-full bg-transparent ps-10 pe-12",
                 onKeyDown: (event) => {
                   // Chromium spends the first Escape on clearing a type=search
                   // input, which would stop the dialog's own Escape handling.
@@ -102,6 +104,12 @@ function SearchDialog() {
                   closeSearchDrawer();
                 },
               })}
+            />
+            <VoiceSearch
+              onTerm={(term) => {
+                if (inputRef.current) inputRef.current.value = term;
+                search(term);
+              }}
             />
           </form>
           <button

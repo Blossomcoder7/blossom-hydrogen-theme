@@ -1,6 +1,7 @@
 import { gql } from "@shopify/hydrogen/customer-account";
 import { Link, useHref, useNavigation } from "react-router";
 
+import { ButtonMetal } from "~/components/ButtonMetal";
 import { customerAccountContext } from "~/lib/customer-account";
 import { formatPrice } from "~/lib/money";
 
@@ -138,6 +139,7 @@ function SignIn({ loginFailed }: { loginFailed: boolean }) {
       ) : null}
       {/* A plain <a>: the OAuth redirect needs a full page navigation. */}
       <a href={useHref("/account/login")} className={`button-primary ${buttonClass}`}>
+        <ButtonMetal />
         Sign in
       </a>
     </section>
@@ -190,6 +192,7 @@ function Orders({ orders }: { orders: Customer["orders"] }) {
         <div>
           <p className="text-on-surface font-medium">You haven&apos;t placed any orders yet.</p>
           <Link to="/collections" className={`button-primary mt-6 ${buttonClass}`}>
+            <ButtonMetal />
             Start shopping
           </Link>
         </div>

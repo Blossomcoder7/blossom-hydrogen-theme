@@ -1,4 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { Link } from "react-router";
+
+import { ButtonMetal } from "~/components/ButtonMetal";
 
 const files = import.meta.glob<string>("../assets/banner/*.{webp,avif,jpg,jpeg,png}", {
   eager: true,
@@ -74,6 +77,10 @@ export function Banner() {
         In bloom.
       </h1>
       <p>Made for days that don’t stand still. Wear what you love, and leave the rest.</p>
+      <Link to="/collections" className="button-primary button-light">
+        <ButtonMetal />
+        Shop now
+      </Link>
       {slides.length > 1 ? (
         <button
           type="button"

@@ -102,7 +102,7 @@ const pictures = import.meta.glob<string>("../assets/runway/*.webp", {
   query: "?url",
   import: "default",
 });
-const picture = (file: string) => pictures[`../assets/runway/${file}`];
+export const picture = (file: string) => pictures[`../assets/runway/${file}`];
 
 /** Shown until the store has its own looks. In `sizes`, * marks a sold-out size. */
 export function demoLooks(): RunwayLook[] {

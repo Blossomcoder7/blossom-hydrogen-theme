@@ -2,6 +2,7 @@ import { ShopPayButton } from "@shopify/hydrogen/react";
 import { useEffect, useMemo, useState, type SubmitEvent } from "react";
 import { Link } from "react-router";
 
+import { ButtonMetal } from "~/components/ButtonMetal";
 import { useCart, useCartForm } from "~/lib/cart";
 import { closeCartDrawer, configureOpenCartAction, CART_DRAWER_ID } from "~/lib/cart-drawer";
 import { formatPrice } from "~/lib/money";
@@ -272,11 +273,12 @@ function CartFooter() {
         </p>
         {cart.checkoutUrl ? (
           <>
-            <ShopPayButton width="100%" borderRadius="8px" />
+            <ShopPayButton width="100%" borderRadius="9999px" />
             <a
               href={cart.checkoutUrl}
               className="rounded-button button-primary focus-visible:outline-accent inline-flex h-11 w-full items-center justify-center gap-2 px-4 text-sm font-medium no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 motion-safe:transition-[color,background-color,border-color,transform] motion-safe:active:scale-[0.97]"
             >
+              <ButtonMetal />
               Checkout
             </a>
           </>

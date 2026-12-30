@@ -13,6 +13,7 @@ import {
   Toolbar,
   useLoadMore,
 } from "~/components/CollectionBrowse";
+import { ButtonMetal } from "~/components/ButtonMetal";
 import { ProductCard } from "~/components/ProductCard";
 import { loadCollectionPage } from "~/lib/collection";
 import { storefrontClientContext } from "~/lib/storefront";
@@ -170,6 +171,7 @@ function EmptyState({ collectionPath }: { collectionPath: string }) {
         onClick={onPlainClick(() => reset({ history: "push" }))}
         className="rounded-button button-primary focus-visible:outline-accent mt-6 inline-flex h-11 items-center justify-center px-4 text-sm font-medium no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 motion-safe:transition-[color,background-color,border-color,transform] motion-safe:active:scale-[0.97]"
       >
+        <ButtonMetal />
         Clear all filters
       </Link>
     </div>

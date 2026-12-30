@@ -7,7 +7,9 @@ import {
   COLLECTION_CARD_FRAGMENT,
   type CollectionCardData,
 } from "~/components/CollectionCard";
+import { COLLECTION_PANEL_FRAGMENT, CollectionPanels } from "~/components/CollectionPanels";
 import { CloserLook, EditorialHero } from "~/components/EditorialHome";
+import { JUST_ARRIVED_FRAGMENT, JustArrived } from "~/components/JustArrived";
 import { ProductCard, PRODUCT_CARD_FRAGMENT, type ProductCardData } from "~/components/ProductCard";
 import { Runway } from "~/components/Runway";
 import { selectHomeHero } from "~/lib/home-hero";
@@ -31,11 +33,17 @@ const HOME_QUERY = gql(
       products(first: 8, sortKey: CREATED_AT, reverse: true) {
         nodes {
           ...ProductCard
+          ...JustArrivedProduct
         }
       }
       collections(first: 3) {
         nodes {
           ...CollectionCard
+        }
+      }
+      panels: collections(first: 50, sortKey: ID) {
+        nodes {
+          ...CollectionPanel
         }
       }
       runwayLooks: collections(first: 8, query: "title:Look*", sortKey: TITLE) {
@@ -97,7 +105,7 @@ const HOME_QUERY = gql(
       }
     }
   `,
-  [PRODUCT_CARD_FRAGMENT, COLLECTION_CARD_FRAGMENT],
+  [PRODUCT_CARD_FRAGMENT, JUST_ARRIVED_FRAGMENT, COLLECTION_CARD_FRAGMENT, COLLECTION_PANEL_FRAGMENT],
 );
 
 export function meta({ matches }: Route.MetaArgs) {
@@ -117,7 +125,7 @@ export const loader = withStorefrontRateLimit(async ({ context }: Route.LoaderAr
 
   // New arrivals: the most recently created products (by creation date, not
   // publication date), newest first, in the order the Storefront API returns.
-  const featuredProducts: ProductCardData[] = data?.products.nodes ?? [];
+  const featuredProducts = data?.products.nodes ?? [];
   const featuredCollections: CollectionCardData[] = data?.collections.nodes ?? [];
   // The hero features the most recently updated collection, independent of the
   // category list above.
@@ -131,6 +139,7 @@ export const loader = withStorefrontRateLimit(async ({ context }: Route.LoaderAr
     currency: featuredProducts[0]?.priceRange.minVariantPrice.currencyCode ?? "USD",
     featuredProducts,
     featuredCollections,
+    panels: data?.panels.nodes ?? [],
     heroCollections,
   };
 });
@@ -207,6 +216,8 @@ export default function Home({ loaderData }: Route.ComponentProps) {
   return (
     <main className="editorial flex-1" id="main-content" tabIndex={-1}>
       <Banner />
+      <JustArrived products={loaderData.featuredProducts} />
+      <CollectionPanels collections={loaderData.panels} />
       <Runway looks={loaderData.looks} currency={loaderData.currency} />
       <EditorialHero hero={hero} products={loaderData.featuredProducts} />
       <NewArrivals products={loaderData.featuredProducts} />
