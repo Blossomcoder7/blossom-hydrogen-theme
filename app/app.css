@@ -88,8 +88,63 @@
 
 /* Body scroll lock while any drawer is open — pure CSS, no JS class toggling. */
 body:has(.drawer-right[open]),
-body:has(.drawer-left[open]) {
+body:has(.drawer-left[open]),
+body:has(.search-overlay[open]) {
   overflow: hidden;
+}
+
+/* ─── Search ─── Full screen, dark glass. The tokens turn its content white. */
+.search-overlay {
+  --color-on-surface: #fff;
+  --color-on-surface-secondary: rgb(255 255 255 / 0.8);
+  --color-surface-secondary: rgb(255 255 255 / 0.14);
+  --color-border: rgb(255 255 255 / 0.35);
+  --color-accent: #fff;
+  --color-interactive: #fff;
+  --color-critical: #ffb4b4;
+  --radius-input: 2rem;
+
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: rgb(0 0 0 / 0.7);
+  backdrop-filter: blur(24px) saturate(1.4);
+  opacity: 0;
+  transition:
+    opacity 0.3s ease-out,
+    overlay 0.3s allow-discrete,
+    display 0.3s allow-discrete;
+}
+
+.search-overlay[open] {
+  opacity: 1;
+}
+
+@starting-style {
+  .search-overlay[open] {
+    opacity: 0;
+  }
+}
+
+.search-overlay::backdrop {
+  background: none;
+}
+
+.search-overlay img[src^="/icons/"] {
+  filter: invert(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search-overlay {
+    transition: none;
+  }
 }
 
 /* ─── Bloom homepage ──────────────────────────────────────────────────────────

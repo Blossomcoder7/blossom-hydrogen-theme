@@ -110,6 +110,7 @@ export const loader = withStorefrontRateLimit(async ({ context }: Route.LoaderAr
     shopIdentity: resolveShopIdentity(env, layout.shopId),
     currency: layout.currency,
     navigation: layout.navigation,
+    collections: layout.collections,
     country: layout.country,
     countries: layout.countries,
     locale: storefrontClient.locale,
@@ -180,7 +181,7 @@ export default function App({ loaderData }: Route.ComponentProps) {
         <Outlet />
         <Footer shopInfo={loaderData.shopInfo} />
         <CartDrawer />
-        <SearchDrawer />
+        <SearchDrawer collections={loaderData.collections} />
         <CountryDrawer />
       </CartProvider>
     </LocaleProvider>
