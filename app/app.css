@@ -6,6 +6,7 @@
 @import "@fontsource/poppins/500.css";
 @import "@fontsource/poppins/600.css";
 @import "./tokens.css";
+@import "./app-shell.css";
 
 /* App-only CSS the frozen core (tokens.css) does not own.
  *
@@ -305,7 +306,20 @@ body:has(.search-overlay[open]) {
   pointer-events: none;
 }
 
+/* The glow around a full-width button must not make the page wider than the screen. */
+main {
+  overflow-x: clip;
+}
+
+main code {
+  overflow-wrap: anywhere;
+}
+
 /* While the pointer dents the edge, metal-fx draws the fill itself. */
 :has(> [data-mfx-bend]) {
   background: transparent !important;
+}
+
+.blossom_class:focus-visible {
+    outline: unset;
 }

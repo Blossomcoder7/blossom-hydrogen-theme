@@ -101,8 +101,7 @@ function SearchDialog({ collections }: { collections: Collections }) {
                 id: INPUT_ID,
                 placeholder: "Search",
                 "aria-controls": RESULTS_ID,
-                // See-through, because the voice glow is behind the field.
-                className: "h-16 w-full bg-white/10 ps-14 pe-16 text-lg",
+                className: "h-16 w-full bg-white/10 ps-14 pe-16 text-lg blossom_class",
                 onKeyDown: (event) => {
                   // Chromium spends the first Escape on clearing a type=search
                   // input, which would stop the dialog's own Escape handling.

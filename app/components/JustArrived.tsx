@@ -5,6 +5,7 @@ import { Link } from "react-router";
 
 import { useCart, useCartForm } from "~/lib/cart";
 import { openCartDrawer } from "~/lib/cart-drawer";
+import { photoSrcSet } from "~/lib/images";
 import { compareMoney, formatPrice } from "~/lib/money";
 import { availabilityLabel } from "~/lib/product-options";
 
@@ -152,7 +153,11 @@ function QuickAdd({ product }: { product: JustArrivedProduct }) {
       }}
     >
       {open ? (
-        <div className="ed-arrived-options" role="group" aria-label={`Options for ${product.title}`}>
+        <div
+          className="ed-arrived-options"
+          role="group"
+          aria-label={`Options for ${product.title}`}
+        >
           {variants.map((variant) => (
             <AddVariant
               key={variant.id}
@@ -221,6 +226,8 @@ function ArrivedCard({ product }: { product: JustArrivedProduct }) {
               <img
                 key={image.url}
                 src={image.url}
+                srcSet={photoSrcSet(image.url)}
+                sizes="(min-width: 64rem) 25vw, (min-width: 48rem) 30vw, 45vw"
                 alt={index === 0 ? (image.altText ?? product.title) : ""}
                 loading="lazy"
               />

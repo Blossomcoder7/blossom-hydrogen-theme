@@ -2,6 +2,7 @@ import { gql, type StorefrontApi } from "@shopify/hydrogen";
 import { ProductView } from "@shopify/hydrogen/react";
 import { Link } from "react-router";
 
+import { photoSrcSet } from "~/lib/images";
 import { compareMoney, formatPrice } from "~/lib/money";
 
 export const PRODUCT_CARD_FRAGMENT = gql(`
@@ -46,6 +47,8 @@ export type ProductCardData = StorefrontApi.ResultOf<
   typeof PRODUCT_CARD_SHAPE_QUERY
 >["products"]["nodes"][number];
 
+const SIZES = "(min-width: 64rem) 30vw, 50vw";
+
 type ProductCardProps = {
   product: ProductCardData;
   context: "collection" | "search" | "recommendation";
@@ -64,7 +67,7 @@ export function ProductCard({ product, context, priority = false }: ProductCardP
   return (
     <ProductView product={product} context={context} className="block">
       <article
-        className="group card flex flex-col gap-2"
+        className="product-card group card flex flex-col gap-2"
         aria-label={product.title}
         data-testid="product-card"
       >
@@ -73,6 +76,8 @@ export function ProductCard({ product, context, priority = false }: ProductCardP
             <div className="h-full w-full motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.04]">
               <img
                 src={primaryImage.url}
+                srcSet={photoSrcSet(primaryImage.url)}
+                sizes={SIZES}
                 alt={primaryImage.altText ?? product.title}
                 className="h-full w-full object-cover"
                 loading={priority ? "eager" : "lazy"}
@@ -81,9 +86,11 @@ export function ProductCard({ product, context, priority = false }: ProductCardP
             </div>
           ) : null}
           {hoverImage ? (
-            <div className="pointer-events-none absolute inset-0 opacity-0 motion-safe:transition-opacity motion-safe:duration-300 motion-safe:group-hover:opacity-100">
+            <div className="pointer-events-none absolute inset-0 opacity-0 pointer-coarse:hidden motion-safe:transition-opacity motion-safe:duration-300 motion-safe:group-hover:opacity-100">
               <img
                 src={hoverImage.url}
+                srcSet={photoSrcSet(hoverImage.url)}
+                sizes={SIZES}
                 alt={hoverImage.altText ?? ""}
                 className="h-full w-full object-cover"
                 loading="lazy"

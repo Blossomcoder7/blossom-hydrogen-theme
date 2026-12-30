@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import { Link } from "react-router";
 
 import { ButtonMetal } from "~/components/ButtonMetal";
+import { photoSrcSet } from "~/lib/images";
 import { picture } from "~/lib/runway-looks";
 
 const MAX_PANELS = 5;
@@ -33,6 +34,7 @@ type Panel = {
   text: string;
   to: string;
   image?: string;
+  srcSet?: string;
   alt: string;
   tone?: string;
 };
@@ -59,31 +61,35 @@ export function CollectionPanels({ collections }: { collections: readonly Collec
     // "Look 1", "Look 2" and so on belong to the runway.
     .filter(({ title, image }) => image && !/^look \d+/i.test(title))
     .slice(0, MAX_PANELS)
-    .map(
-      ({ title, description, handle, image }): Panel => ({
-        title,
-        text: description,
-        to: `/collections/${handle}`,
-        image: image?.url,
-        alt: image?.altText ?? "",
-      }),
-    );
+    .map(({ title, description, handle, image }): Panel => ({
+      title,
+      text: description,
+      to: `/collections/${handle}`,
+      image: image?.url,
+      srcSet: image ? photoSrcSet(image.url) : undefined,
+      alt: image?.altText ?? "",
+    }));
   const panels = fromStore.length > 0 ? fromStore : DEMO;
 
   return (
     <section className="ed-panels" aria-label="Featured collections">
       <ul role="list" style={{ "--count": panels.length } as CSSProperties}>
-        {panels.map(({ title, text, to, image, alt, tone }) => (
+        {panels.map(({ title, text, to, image, srcSet, alt, tone }) => (
           <li key={title} data-demo={tone ? true : undefined} style={{ backgroundColor: tone }}>
             <Link to={to}>
-              {image ? <img src={image} alt={alt} loading="lazy" /> : null}
+              {image ? (
+                <img
+                  src={image}
+                  srcSet={srcSet}
+                  sizes="(min-width: 48rem) 50vw, 100vw"
+                  alt={alt}
+                  loading="lazy"
+                />
+              ) : null}
               <div className="ed-panel-text">
                 <h3>{title}</h3>
                 {text ? <p>{text}</p> : null}
-                <span
-                  className="ed-panel-button button-primary button-light"
-                  aria-hidden="true"
-                >
+                <span className="ed-panel-button button-primary button-light" aria-hidden="true">
                   <ButtonMetal />
                   Shop now
                 </span>

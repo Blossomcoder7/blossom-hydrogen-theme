@@ -1,6 +1,7 @@
 import { gql, withStorefrontRateLimit } from "@shopify/hydrogen";
 import { Link, useRouteLoaderData } from "react-router";
 
+import { AppHomeTop } from "~/components/AppShell";
 import { Banner } from "~/components/Banner";
 import {
   CollectionCard,
@@ -215,6 +216,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
 
   return (
     <main className="editorial flex-1" id="main-content" tabIndex={-1}>
+      <AppHomeTop categories={loaderData.panels} />
       <Banner />
       <JustArrived products={loaderData.featuredProducts} />
       <CollectionPanels collections={loaderData.panels} />

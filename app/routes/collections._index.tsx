@@ -1,6 +1,7 @@
 import { withStorefrontRateLimit } from "@shopify/hydrogen";
 import { Link } from "react-router";
 
+import { CollectionTabs } from "~/components/AppShell";
 import { CollectionCard } from "~/components/CollectionCard";
 import { loadCollectionsPage } from "~/lib/collections";
 import { storefrontClientContext } from "~/lib/storefront";
@@ -88,7 +89,7 @@ function CollectionsGrid({ collections }: { collections: readonly CollectionNode
     <>
       <h2 className="sr-only">Browse collections</h2>
       <div>
-        <ul role="list" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul role="list" className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-3">
           {collections.map((collection, index) => (
             <li key={collection.handle}>
               <CollectionCard collection={collection} priority={index === 0} />
@@ -103,12 +104,13 @@ function CollectionsGrid({ collections }: { collections: readonly CollectionNode
 export default function CollectionsRoute({ loaderData }: Route.ComponentProps) {
   return (
     <main className="flex-1" id="main-content" tabIndex={-1}>
-      <div className="max-w-page px-margin mx-auto w-full py-8 md:py-12">
+      <div className="max-w-page px-margin mx-auto w-full py-4 lg:py-12">
         <BreadcrumbJsonLd origin={loaderData.origin} />
         <Breadcrumb />
-        <div className="mb-8">
+        <div className="mb-4 lg:mb-8">
           <h1 className="type-display text-on-surface">Collections</h1>
         </div>
+        <CollectionTabs />
         <CollectionsGrid collections={loaderData.collections.nodes} />
       </div>
     </main>

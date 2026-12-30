@@ -11,23 +11,23 @@ export type NavItem = NavLink & { columns: NavColumn[]; cards: NavCard[] };
 
 type MenuData = Pick<RootLayoutQueryResult, "menu" | "collections" | "products" | "shop">;
 
+/** Menu links are absolute. Links to the store itself become paths in this app. */
+export function menuPath(url: string | null | undefined, storeUrl: string): string {
+  if (!url) return "/";
+  const { host, pathname, search } = new URL(url, storeUrl);
+  if (host !== new URL(storeUrl).host && !host.endsWith(".myshopify.com")) return url;
+  // The router adds this app's own country prefix, so drop the one Shopify may include.
+  const path = pathname.replace(/^\/en(-[a-z]{2})?(?=\/|$)/i, "") || "/";
+  return path === "/collections/all" ? "/collections" : path + search;
+}
+
 /**
  * Turns the store's "Main menu" into the header navigation. In Shopify admin, a second-level item
  * that has its own sub-items is a column; one that links to a collection or product with a photo
  * and has no sub-items is a picture card.
  */
 export function buildNavigation(data: MenuData): NavItem[] {
-  const storeHost = new URL(data.shop.primaryDomain.url).host;
-
-  // Menu links are absolute. Links to the store itself become paths in this app.
-  const toPath = (url: string | null | undefined): string => {
-    if (!url) return "/";
-    const { host, pathname, search } = new URL(url, data.shop.primaryDomain.url);
-    if (host !== storeHost && !host.endsWith(".myshopify.com")) return url;
-    // The router adds this app's own country prefix, so drop the one Shopify may include.
-    const path = pathname.replace(/^\/en(-[a-z]{2})?(?=\/|$)/i, "") || "/";
-    return path === "/collections/all" ? "/collections" : path + search;
-  };
+  const toPath = (url: string | null | undefined) => menuPath(url, data.shop.primaryDomain.url);
 
   const items = (data.menu?.items ?? []).map((item): NavItem => {
     const nav: NavItem = { title: item.title, to: toPath(item.url), columns: [], cards: [] };

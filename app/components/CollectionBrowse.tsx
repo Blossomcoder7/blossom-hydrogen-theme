@@ -560,8 +560,8 @@ export function Toolbar({
   const hiddenParams = activeFilterParams(state);
 
   return (
-    <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-      <div className="flex min-w-0 flex-wrap items-center gap-4">
+    <div className="mb-6 flex flex-wrap items-center justify-between gap-2 lg:gap-4">
+      <div className="flex min-w-0 flex-wrap items-center gap-2 lg:gap-4">
         <button
           type="button"
           commandfor={filterDrawerId}
@@ -593,7 +593,7 @@ export function Toolbar({
         {hiddenInputsFromParams(hiddenParams)}
         <label
           htmlFor="sort-by"
-          className="text-on-surface-secondary shrink-0 text-sm whitespace-nowrap"
+          className="text-on-surface-secondary shrink-0 text-sm whitespace-nowrap max-lg:sr-only"
         >
           Sort by
         </label>
