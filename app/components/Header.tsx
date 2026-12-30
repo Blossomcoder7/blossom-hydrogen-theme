@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 
 import { useCart } from "~/lib/cart";
 import { CART_DRAWER_ID, openDialogFromLinkClick, SEARCH_DRAWER_ID } from "~/lib/cart-drawer";
 import type { NavItem } from "~/lib/navigation";
 
+import { BackButton } from "./AppShell";
 import { CountrySelector } from "./CountrySelector";
 import { MobileNav, MobileNavTrigger } from "./MobileNav";
 
@@ -55,6 +56,7 @@ export function Header({ navigation }: { navigation: readonly NavItem[] }) {
 
   const [openIndex, setOpenIndex] = useState(-1);
   const close = () => setOpenIndex(-1);
+  const { pathname } = useLocation();
 
   return (
     <header
@@ -74,7 +76,8 @@ export function Header({ navigation }: { navigation: readonly NavItem[] }) {
       }}
     >
       <div className="site-header-row">
-        <div className="lg:hidden">
+        <div className="flex lg:hidden">
+          {pathname === "/" ? null : <BackButton />}
           <MobileNavTrigger />
         </div>
         <nav aria-label="Main navigation" className="max-lg:hidden">

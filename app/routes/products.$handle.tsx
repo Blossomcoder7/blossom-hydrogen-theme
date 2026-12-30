@@ -9,12 +9,13 @@ import {
   type SelectedOption,
 } from "@shopify/hydrogen";
 import { ProductView, ShopPayButton } from "@shopify/hydrogen/react";
-import { useEffect, useMemo, useState, type MouseEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 
 import { ButtonMetal } from "~/components/ButtonMetal";
 import { ProductCard, PRODUCT_CARD_FRAGMENT } from "~/components/ProductCard";
 import { openCartDrawer } from "~/lib/cart-drawer";
+import { photoSrcSet } from "~/lib/images";
 import { formatPrice, salePercent } from "~/lib/money";
 import { ProductProvider, useProductForm } from "~/lib/product";
 import { storefrontClientContext } from "~/lib/storefront";
@@ -273,11 +274,6 @@ function useGalleryImages(product: ProductData, selectedVariant: ProductVariant 
   }, [product, selectedVariant]);
 }
 
-function galleryDotClass(active: boolean) {
-  if (active) return "bg-on-surface size-2 rounded-full";
-  return "bg-on-surface/30 size-2 rounded-full";
-}
-
 function ProductGallery({
   product,
   selectedVariant,
@@ -288,6 +284,7 @@ function ProductGallery({
   const images = useGalleryImages(product, selectedVariant);
   const primaryImageUrl = images[0]?.url;
   const [activeIndex, setActiveIndex] = useState(0);
+  const track = useRef<HTMLDivElement>(null);
 
   useEffect(() => setActiveIndex(0), [primaryImageUrl]);
 
@@ -300,8 +297,9 @@ function ProductGallery({
         className="relative grid"
       >
         <div
+          ref={track}
           data-product-gallery-track
-          className="flex snap-x snap-mandatory overflow-x-auto md:grid md:grid-cols-2 md:overflow-visible"
+          className="flex snap-x snap-mandatory gap-3 lg:gap-0 overflow-x-auto md:grid md:grid-cols-2 md:overflow-visible"
           style={{ scrollbarWidth: "none" }}
           tabIndex={0}
           onScroll={(event) => {
@@ -322,6 +320,8 @@ function ProductGallery({
               <div className="bg-surface-secondary aspect-square overflow-hidden">
                 <img
                   src={image.url}
+                  srcSet={photoSrcSet(image.url)}
+                  sizes="(min-width: 48rem) 33vw, 100vw"
                   alt={image.altText ?? product.title}
                   width={image.width ?? undefined}
                   height={image.height ?? undefined}
@@ -335,17 +335,18 @@ function ProductGallery({
           ))}
         </div>
         {images.length > 1 ? (
-          <div className="absolute inset-x-0 bottom-4 z-10 flex items-center justify-center gap-3 md:hidden">
-            <div
-              data-slideshow-dots
-              role="group"
-              aria-label="Slideshow pagination"
-              className="flex items-center justify-center gap-2"
-            >
-              {images.map((image, index) => (
-                <span key={image.url} className={galleryDotClass(index === activeIndex)} />
-              ))}
-            </div>
+          <div role="group" aria-label="Photos" className="app-thumbs lg:hidden">
+            {images.map((image, index) => (
+              <button
+                key={image.url}
+                type="button"
+                aria-label={`Photo ${index + 1}`}
+                aria-current={index === activeIndex || undefined}
+                onClick={() => track.current?.children[index]?.scrollIntoView({ block: "nearest" })}
+              >
+                <img src={image.url} srcSet={photoSrcSet(image.url)} sizes="4.5rem" alt="" loading="lazy" />
+              </button>
+            ))}
           </div>
         ) : null}
       </div>
@@ -452,7 +453,10 @@ function VariantOptions({ product }: { product: ProductData }) {
         const isColorOption = option.name.toLowerCase().includes("color");
 
         return (
-          <fieldset key={option.name} className="space-y-2">
+          <fieldset
+            key={option.name}
+            className={`space-y-2 ${selectedValue === "Default Title" ? "max-lg:hidden" : ""}`}
+          >
             <legend className="text-on-surface text-sm font-medium">
               {option.name}
               {selectedValue ? `: ${selectedValue}` : ""}
@@ -641,19 +645,24 @@ function AddToCart({
   return (
     <>
       <form {...formProps({ beforeSubmit: openCartDrawer })}>
-        <div className="mt-6 mb-10 flex items-center gap-4">
+        <div className="mt-6 mb-4 flex lg:mb-10 items-center gap-4">
           <QuantitySelector quantity={quantity} setQuantity={setQuantity} />
         </div>
         <input type="hidden" {...register("merchandiseId", {})} />
-        <button
-          {...register("addToCart", {})}
-          className="rounded-button button-primary focus-visible:outline-accent inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 px-3 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 motion-safe:transition-[color,background-color,border-color,transform] motion-safe:active:scale-[0.97]"
-          disabled={!addable || pending}
-          data-testid="add-to-cart"
-        >
-          <ButtonMetal />
-          {buttonText}
-        </button>
+        <div className="app-buybar lg:contents">
+          <span className="font-medium lg:hidden" aria-hidden="true">
+            {formatPrice(selectedVariant?.price ?? product.priceRange.minVariantPrice)}
+          </span>
+          <button
+            {...register("addToCart", {})}
+            className="rounded-button button-primary focus-visible:outline-accent inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 px-3 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 motion-safe:transition-[color,background-color,border-color,transform] motion-safe:active:scale-[0.97]"
+            disabled={!addable || pending}
+            data-testid="add-to-cart"
+          >
+            <ButtonMetal />
+            {buttonText}
+          </button>
+        </div>
       </form>
       {selectedVariant ? (
         <div className="mt-3">
@@ -698,8 +707,8 @@ function ProductInfo({
   const [quantity, setQuantity] = useState(1);
 
   return (
-    <div className="flex flex-col gap-6 md:sticky md:top-8 md:self-start">
-      <div className="pt-4 md:pt-8">
+    <div className="flex flex-col gap-6 max-lg:z-30 md:sticky md:top-8 max-lg:md:top-20 md:self-start">
+      <div className="md:pt-8">
         {product.vendor ? (
           <p className="type-body-sm text-on-surface-secondary mb-4 tracking-wide uppercase">
             {product.vendor}
@@ -778,10 +787,7 @@ function RelatedProducts({ products }: { products: RelatedProduct[] }) {
           More products
         </h2>
         <div className="max-w-page px-margin mx-auto contain-paint">
-          <ul
-            role="list"
-            className="grid grid-cols-1 gap-x-1 gap-y-10 md:grid-cols-2 lg:grid-cols-4"
-          >
+          <ul role="list" className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:gap-x-1 lg:gap-y-10">
             {products.map((product) => (
               <li key={product.handle}>
                 <ProductCard product={product} context="recommendation" />

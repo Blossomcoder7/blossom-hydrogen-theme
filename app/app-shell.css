@@ -1,0 +1,512 @@
+/* Phones and tablets look like an app: cream page, white rounded cards, tab bar at the bottom.
+   Everything is nested in :root so that it wins over the styles of the individual sections. */
+@media (width < 64rem) {
+  :root {
+    --app-page: #f5f3ef;
+    --app-tile: #efece6;
+    --app-shadow: 0 0.5rem 1.5rem -0.75rem rgb(17 17 17 / 0.18);
+    --app-bottom: calc(env(safe-area-inset-bottom) + 0.75rem);
+    --app-tabs: calc(var(--app-bottom) + 4.75rem); /* the space that the tab bar takes */
+    --color-primary: #111;
+    --color-border: #e2ded7;
+    --color-surface-secondary: var(--app-tile);
+    --radius-card: 1.25rem;
+    --radius-input: 1rem;
+    --input-font-size: 1rem; /* iPhones zoom into smaller fields */
+    scroll-padding-bottom: var(--app-tabs);
+    -webkit-tap-highlight-color: transparent;
+
+    body {
+      padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+      background: var(--app-page);
+    }
+
+    :is(.drawer-left, .drawer-right) {
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    /* Panels cover the whole screen, so they keep clear of a sideways phone's notch themselves. */
+    .drawer-left {
+      padding-left: env(safe-area-inset-left);
+    }
+
+    .drawer-right {
+      padding-right: env(safe-area-inset-right);
+    }
+
+    .search-overlay {
+      padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+    }
+
+    .search-overlay [aria-label="Close"] {
+      right: calc(env(safe-area-inset-right) + 1rem);
+    }
+
+    /* The end of the page, behind the tab bar. */
+    .site-footer {
+      margin-block-start: 2rem;
+      padding-block-end: calc(var(--app-tabs) + 1rem);
+      border-radius: 1.75rem 1.75rem 0 0;
+    }
+
+    /* ─── Header ─── */
+    .site-header,
+    .site-header:hover {
+      border: 0;
+      background: none;
+    }
+
+    .site-header::before {
+      background: var(--app-page);
+      opacity: 1;
+      animation: none;
+    }
+
+    /* The homepage has a search field of its own. */
+    .site-header:has(+ main > .app-home-top) [data-testid="search-trigger"] {
+      display: none;
+    }
+
+    .app-back {
+      display: grid;
+      place-items: center;
+      width: 2.75rem;
+      height: 2.75rem;
+      margin-inline-start: -0.625rem;
+      color: inherit;
+    }
+
+    .app-back svg {
+      width: 1.5rem;
+      stroke-width: 1.75;
+    }
+
+    nav[aria-label="Breadcrumb"] {
+      display: none;
+    }
+
+    /* ─── Tab bar ─── */
+    .app-tabs {
+      position: fixed;
+      inset: auto 0 var(--app-bottom);
+      z-index: 30;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      width: min(100% - 1.5rem, 28rem);
+      height: 4.25rem;
+      margin-inline: auto;
+      padding: 0.375rem;
+      border-radius: 1.5rem;
+      background: #fff;
+      box-shadow:
+        0 0 0 1px rgb(17 17 17 / 0.05),
+        0 0.75rem 2rem -0.5rem rgb(17 17 17 / 0.28);
+      font-family: "Poppins", sans-serif;
+    }
+
+    .app-tabs a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      border-radius: 1.125rem;
+      color: #6b6761;
+      font-size: 0.6875rem;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .app-tabs svg {
+      width: 1.5rem;
+      stroke-width: 1.6;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+
+    .app-tabs a[aria-current] {
+      color: #111;
+      font-weight: 600;
+    }
+
+    .app-tabs a[aria-current] svg {
+      fill: currentColor;
+    }
+
+    :is(.app-tabs, .app-chips, .app-home-top, .app-thumbs) :is(a, button):focus-visible {
+      outline: 2px solid #111;
+      outline-offset: 2px;
+    }
+
+    /* ─── Rows that scroll sideways to the edge of the screen ─── */
+    :is(.app-categories, .app-chips, .app-thumbs) {
+      display: flex;
+      gap: 0.625rem;
+      margin-inline: calc(-1 * var(--spacing-margin));
+      padding: 0.25rem var(--spacing-margin);
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      position: relative;
+      scrollbar-width: none;
+    }
+
+    :is(.app-categories, .app-chips, .app-thumbs) > * {
+      flex: none;
+    }
+
+    /* ─── Home: search field and categories ─── */
+    .app-home-top {
+      padding: 0.25rem var(--spacing-margin) 1rem;
+      font-family: "Poppins", sans-serif;
+    }
+
+    .app-search {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      height: 3.25rem;
+      margin-block-end: 1rem;
+      padding-inline: 1.125rem;
+      border-radius: 1.25rem;
+      background: #fff;
+      box-shadow: var(--app-shadow);
+      color: #6b6761;
+      font-size: 0.875rem;
+      text-decoration: none;
+    }
+
+    .app-search img {
+      width: 1.375rem;
+    }
+
+    .app-categories a {
+      display: block;
+      width: 5rem;
+      color: #111;
+      font-size: 0.6875rem;
+      font-weight: 500;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .app-categories img {
+      width: 100%;
+      aspect-ratio: 1;
+      margin-block-end: 0.5rem;
+      border-radius: 1.25rem;
+      background: #fff;
+      box-shadow: var(--app-shadow);
+      object-fit: cover;
+    }
+
+    .app-categories span {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* ─── Home: banner as a card ─── */
+    .ed-banner {
+      /* Ends above the tab bar, so that its button is on the first screen. */
+      min-height: clamp(17.5rem, 100svh - 24.5rem, 40rem);
+      margin: 0 var(--spacing-margin);
+      padding: 1.5rem;
+      overflow: hidden;
+      border-radius: 1.75rem;
+    }
+
+    .ed-banner h1 {
+      margin-block: 0 auto;
+      font-size: clamp(2.5rem, 7vw, 4rem);
+    }
+
+    /* ─── Product cards ─── */
+    :is(.product-card, .ed-arrived-card) {
+      height: 100%;
+      padding: 0.5rem 0.5rem 0.875rem;
+      border-radius: 1.5rem;
+      background: #fff;
+      box-shadow: var(--app-shadow);
+    }
+
+    :is(.product-card, .ed-arrived-card) > :not(:first-child) {
+      padding-inline: 0.375rem;
+    }
+
+    #product-grid {
+      gap: 0.75rem;
+    }
+
+    :has(> :is(.product-card, .ed-arrived-card)) {
+      height: 100%;
+    }
+
+    /* ─── Home: Just arrived ─── */
+    .ed-arrived {
+      --edge: var(--spacing-margin);
+      padding-block: 1.75rem 0.5rem;
+      background: none;
+    }
+
+    .ed-arrived h2 {
+      font-size: 1.5rem;
+    }
+
+    .ed-arrived-head button {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+
+    .ed-arrived-rail {
+      --per-view: 2.15;
+      grid-auto-columns: calc((100% - 1.15 * 0.75rem) / var(--per-view));
+      gap: 0.75rem;
+      padding-block-end: 1.25rem;
+    }
+
+    .ed-arrived-media {
+      aspect-ratio: 1;
+      margin-block-end: 0.75rem;
+      border-radius: 1.125rem;
+      background: var(--app-tile);
+    }
+
+    .ed-arrived-add {
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 50%;
+    }
+
+    .ed-arrived-quick {
+      inset: auto 0.375rem 0.375rem;
+    }
+
+    .ed-arrived h3 {
+      line-height: 1.35;
+      text-transform: none;
+    }
+
+    .ed-arrived h3 a {
+      font-size: 0.8125rem;
+    }
+
+    .ed-arrived-card .ed-arrived-available {
+      margin-block-start: 0.375rem;
+      font-size: 0.75rem;
+    }
+
+    /* ─── Home: other sections ─── */
+    .ed-panels {
+      padding: 1rem var(--spacing-margin);
+      background: none;
+    }
+
+    .slr.slr,
+    .slr.slr .rw {
+      background: none;
+    }
+
+    /* The lookbook fills the screen, so its last button must clear the tab bar. */
+    .slr.slr .rw .rw-look {
+      bottom: var(--app-tabs);
+    }
+
+    .ed-hero {
+      min-height: 0;
+      padding-block: 2.5rem 1rem;
+    }
+
+    .ed-title {
+      font-size: clamp(2.75rem, 11vw, 5.5rem);
+    }
+
+    .ed-frames {
+      min-height: clamp(20rem, 50svh, 36rem);
+    }
+
+    .ed-frame-main {
+      border-radius: 1.75rem;
+    }
+
+    .editorial > section:has(> .ed-rail) {
+      padding-top: 2rem;
+    }
+
+    .ed-rail {
+      gap: 0.75rem;
+      scrollbar-width: none;
+    }
+
+    .ed-look {
+      padding-block: 1.75rem 2.5rem;
+    }
+
+    .ed-list h2 {
+      margin-block-end: 1.25rem;
+    }
+
+    .ed-list ul {
+      display: grid;
+      gap: 0.625rem;
+    }
+
+    .ed-list a {
+      padding: 0.5rem 1rem 0.5rem 0.5rem;
+      border: 0;
+      border-radius: 1.25rem;
+      background: #fff;
+      box-shadow: var(--app-shadow);
+    }
+
+    .ed-list img {
+      border-radius: 1rem;
+      background: var(--app-tile);
+    }
+
+    .ed-name {
+      font-size: 1.0625rem;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+    }
+
+    .ed-categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+      gap: 0.75rem;
+    }
+
+    .ed-categories .aspect-square {
+      height: 15rem;
+    }
+
+    /* ─── Collection and search ─── */
+    .app-chips {
+      margin-block-end: 1.25rem;
+    }
+
+    .app-chips a {
+      display: flex;
+      align-items: center;
+      height: 2.75rem;
+      padding-inline: 1.125rem;
+      border-radius: 1rem;
+      background: #fff;
+      box-shadow: var(--app-shadow);
+      color: #111;
+      font-family: "Poppins", sans-serif;
+      font-size: 0.8125rem;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .app-chips a[aria-current] {
+      background: #111;
+      color: #fff;
+    }
+
+    /* ─── Product ─── */
+    [data-product-gallery-track] > * {
+      border-radius: 1.75rem;
+    }
+
+    .app-thumbs {
+      margin-block-start: 0.625rem;
+    }
+
+    .app-thumbs button {
+      width: 4.25rem;
+      aspect-ratio: 1;
+      overflow: hidden;
+      border: 2px solid transparent;
+      border-radius: 1.125rem;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .app-thumbs button[aria-current] {
+      border-color: #111;
+    }
+
+    .app-thumbs img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Takes the place of the tab bar. */
+    .app-buybar {
+      position: fixed;
+      inset: auto 0 var(--app-bottom);
+      z-index: 30;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 1rem;
+      width: min(100% - 1.5rem, 34rem);
+      margin-inline: auto;
+      padding: 0.625rem 0.625rem 0.625rem 1.25rem;
+      border-radius: 2.5rem;
+      background: #fff;
+      box-shadow:
+        0 0 0 1px rgb(17 17 17 / 0.05),
+        0 0.75rem 2rem -0.5rem rgb(17 17 17 / 0.28);
+    }
+
+    .app-buybar button {
+      height: 3rem;
+    }
+
+    body:has(.app-buybar) .app-tabs {
+      display: none;
+    }
+  }
+}
+
+/* Phones: the collection panels become cards to swipe through. */
+@media (width < 48rem) {
+  :root {
+    /* No gap beside the last card of an odd number. */
+    .ed-categories > li:last-child:nth-child(odd) {
+      grid-column: span 2;
+    }
+
+    .ed-panels ul {
+      display: flex;
+      gap: 0.75rem;
+      margin-inline: calc(-1 * var(--spacing-margin));
+      padding-inline: var(--spacing-margin);
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-padding-inline: var(--spacing-margin);
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+
+    .ed-panels li {
+      flex: 0 0 76%;
+      height: 21rem;
+      margin: 0;
+      scroll-snap-align: start;
+    }
+  }
+}
+
+@media (48rem <= width < 64rem) {
+  /* The product photos are a grid here. */
+  :root .app-thumbs {
+    display: none;
+  }
+
+  :root .ed-arrived-rail {
+    --per-view: 3.3;
+    grid-auto-columns: calc((100% - 2.3 * 0.75rem) / var(--per-view));
+  }
+}
+
+/* The extra photos of a card only show on hover, so touch screens do not download them. */
+@media (hover: none) {
+  .ed-arrived-slides img:not(:first-child) {
+    display: none;
+  }
+}

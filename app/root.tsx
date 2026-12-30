@@ -8,6 +8,7 @@ import { LocaleProvider, ShopifyScripts } from "@shopify/hydrogen/react";
 import type { ReactNode } from "react";
 import {
   isRouteErrorResponse,
+  Link,
   Links,
   Meta,
   Outlet,
@@ -19,6 +20,8 @@ import {
 
 import { CartAnalyticsTracker, PageViewedTracker } from "~/components/AnalyticsTrackers";
 import { AnnouncementBar } from "~/components/AnnouncementBar";
+import { AppTabs } from "~/components/AppShell";
+import { ButtonMetal } from "~/components/ButtonMetal";
 import { CartDrawer } from "~/components/CartDrawer";
 import { CountryDrawer } from "~/components/CountrySelector";
 import { Footer } from "~/components/Footer";
@@ -48,6 +51,8 @@ import appStylesHref from "./app.css?url";
 export const links: Route.LinksFunction = () => [
   { rel: "stylesheet", href: appStylesHref },
   { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+  { rel: "manifest", href: "/manifest.webmanifest" },
+  { rel: "apple-touch-icon", href: "/app-icon.png" },
 ];
 
 export const middleware: Route.MiddlewareFunction[] = [
@@ -111,6 +116,7 @@ export const loader = withStorefrontRateLimit(async ({ context }: Route.LoaderAr
     currency: layout.currency,
     navigation: layout.navigation,
     collections: layout.collections,
+    footerLinks: layout.footerLinks,
     country: layout.country,
     countries: layout.countries,
     locale: storefrontClient.locale,
@@ -125,13 +131,11 @@ export function Layout({ children }: { children: ReactNode }) {
 
   return (
     // The loader script marks this element before React starts.
-    <html
-      lang={rootData ? getHtmlLang(rootData.locale.language) : "en"}
-      suppressHydrationWarning
-    >
+    <html lang={rootData ? getHtmlLang(rootData.locale.language) : "en"} suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta name="theme-color" content="#111111" />
         <script nonce={nonce} dangerouslySetInnerHTML={{ __html: SITE_LOADER_SCRIPT }} />
         {rootData ? (
           <ShopifyScripts
@@ -179,7 +183,8 @@ export default function App({ loaderData }: Route.ComponentProps) {
         <AnnouncementBar />
         <Header navigation={loaderData.navigation} />
         <Outlet />
-        <Footer shopInfo={loaderData.shopInfo} />
+        <Footer shopInfo={loaderData.shopInfo} links={loaderData.footerLinks} />
+        <AppTabs />
         <CartDrawer />
         <SearchDrawer collections={loaderData.collections} />
         <CountryDrawer />
@@ -215,6 +220,10 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
     >
       <h1 className="type-display text-on-surface">{message}</h1>
       <p className="text-on-surface-secondary mt-4">{details}</p>
+      <Link to="/" className="button-primary mt-8">
+        <ButtonMetal />
+        Back to home
+      </Link>
       {stack ? (
         <pre className="border-border mt-6 w-full overflow-x-auto rounded border p-4 text-sm">
           <code>{stack}</code>

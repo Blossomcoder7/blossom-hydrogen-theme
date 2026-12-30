@@ -64,7 +64,7 @@ export function Banner() {
           >
             {COPIES.map((copy) => (
               <picture key={copy} style={{ "--copy": copy } as CSSProperties}>
-                {mobile ? <source media="(orientation: portrait)" srcSet={mobile} /> : null}
+                {mobile ? <source media="(width < 64rem)" srcSet={mobile} /> : null}
                 <img src={desktop ?? mobile} alt="" fetchPriority={index === 0 ? "high" : "low"} />
               </picture>
             ))}

@@ -1,0 +1,9 @@
+{
+  "name": "Blossom",
+  "short_name": "Blossom",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f3ef",
+  "theme_color": "#111111",
+  "icons": [{ "src": "/app-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }]
+}

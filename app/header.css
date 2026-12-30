@@ -321,7 +321,7 @@
   height: 4rem;
   color: inherit;
   cursor: pointer;
-  font-size: 11px;
+  font-size: 10px;
   letter-spacing: 0.12em;
   text-decoration: none;
   text-transform: uppercase;
@@ -511,9 +511,14 @@
   }
 }
 
-/* On a phone, both of these are in the menu. */
+/* On a phone, both of these are in the menu. The account is also in the tab bar. */
 @media (width < 48rem) {
-  .announcement-bar > div,
+  .announcement-bar > div {
+    display: none;
+  }
+}
+
+@media (width < 64rem) {
   .site-header-tools .site-header-account {
     display: none;
   }
@@ -532,24 +537,28 @@
     animation-timeline: scroll();
     animation-range: 2rem 8rem;
   }
+}
 
-  /* Over the homepage banner the header is white until its own white has faded in. */
-  .site-header:has(+ main > .ed-banner):not(:hover, :focus-within, [data-open]) {
-    border-color: rgb(255 255 255 / 0.2);
-  }
+/* Over the homepage banner the header is white until its own white has faded in. */
+@supports (animation-timeline: scroll()) {
+  @media (min-width: 64rem) {
+    .site-header:has(+ main > .ed-banner):not(:hover, :focus-within, [data-open]) {
+      border-color: rgb(255 255 255 / 0.2);
+    }
 
-  .site-header:has(+ main > .ed-banner):not(:hover, :focus-within, [data-open])
-    :is(.site-header-row, .site-header-row .button-icon) {
-    animation: header-ink linear both;
-    animation-timeline: scroll();
-    animation-range: 2rem 8rem;
-  }
+    .site-header:has(+ main > .ed-banner):not(:hover, :focus-within, [data-open])
+      :is(.site-header-row, .site-header-row .button-icon) {
+      animation: header-ink linear both;
+      animation-timeline: scroll();
+      animation-range: 2rem 8rem;
+    }
 
-  .site-header:has(+ main > .ed-banner):not(:hover, :focus-within, [data-open])
-    :is(.site-header-row img, .site-header-count) {
-    animation: header-icons linear both;
-    animation-timeline: scroll();
-    animation-range: 2rem 8rem;
+    .site-header:has(+ main > .ed-banner):not(:hover, :focus-within, [data-open])
+      :is(.site-header-row img, .site-header-count) {
+      animation: header-icons linear both;
+      animation-timeline: scroll();
+      animation-range: 2rem 8rem;
+    }
   }
 }
 

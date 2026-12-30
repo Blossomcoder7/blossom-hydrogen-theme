@@ -31,14 +31,14 @@ const canShareMicrophone = () =>
   (navigator as { userAgentData?: { mobile: boolean } }).userAgentData?.mobile === false;
 
 /**
- * Microphone button and voice glow for a search field. Render it in the field's positioned,
- * isolated parent. It renders nothing where the browser cannot recognize speech.
+ * Microphone button for a search field, with a voice glow along the bottom of the screen. Render it
+ * in the field's positioned parent. It renders nothing where the browser cannot recognize speech.
  */
 export function VoiceSearch({ onTerm }: { onTerm: (term: string) => void }) {
   const [supported, setSupported] = useState(false);
   const [listening, setListening] = useState(false);
-  // How much wider the field is than the 350px one the glow is drawn for. 0 until first used.
-  const [stretch, setStretch] = useState(0);
+  // Width of the screen, which the glow fills. 0 until first used.
+  const [width, setWidth] = useState(0);
   const [stream, setStream] = useState<MediaStream | null>(null);
   const [error, setError] = useState("");
   const button = useRef<HTMLButtonElement>(null);
@@ -113,22 +113,39 @@ export function VoiceSearch({ onTerm }: { onTerm: (term: string) => void }) {
       setStream(null);
     };
     setError("");
-    setStretch((button.current?.parentElement?.offsetWidth ?? 350) / 350);
+    setWidth(window.innerWidth);
+    // Closes a phone's keyboard, which would cover the glow.
+    button.current?.closest("form")?.querySelector("input")?.blur();
     setListening(true);
     session.start();
   }
 
   if (!supported) return null;
 
+  // On a wide screen the glow is drawn small and enlarged: taller, and much less work per frame.
+  const zoom = Math.max(1, width / 600);
+  // How much wider it is drawn than the phone it is designed for.
+  const stretch = width / zoom / 390;
+
   return (
     <>
-      {stretch ? (
+      {width ? (
         <Suspense fallback={null}>
           <VoiceBeam
             className="pointer-events-none"
-            style={{ position: "absolute", inset: 0, zIndex: -1 }}
+            style={{
+              position: "fixed",
+              left: 0,
+              bottom: 0,
+              width: `${100 / zoom}%`,
+              height: `${100 / zoom}%`,
+              transform: `scale(${zoom})`,
+              transformOrigin: "0 100%",
+            }}
             aria-hidden="true"
+            type="mobile"
             theme="dark"
+            borderRadius={0}
             glowWidth={stretch}
             lobeSpacing={stretch}
             rangeWidth={stretch}
@@ -136,7 +153,7 @@ export function VoiceSearch({ onTerm }: { onTerm: (term: string) => void }) {
             stream={stream}
             level={() => level.current}
           >
-            <div className="rounded-input size-full" />
+            <div className="size-full" />
           </VoiceBeam>
         </Suspense>
       ) : null}

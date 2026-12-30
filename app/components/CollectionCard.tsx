@@ -1,6 +1,8 @@
 import { gql, type StorefrontApi } from "@shopify/hydrogen";
 import { Link } from "react-router";
 
+import { photoSrcSet } from "~/lib/images";
+
 export const COLLECTION_CARD_PRODUCT_COUNT_LIMIT = 100;
 
 export const COLLECTION_CARD_FRAGMENT = gql(`
@@ -86,6 +88,8 @@ export function CollectionCard({
           <div className="h-full w-full motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.04]">
             <img
               src={image.url}
+              srcSet={photoSrcSet(image.url)}
+              sizes="50vw"
               alt=""
               width={imageWidth}
               height={imageHeight}

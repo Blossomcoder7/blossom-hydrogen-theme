@@ -13,6 +13,7 @@ import {
   Toolbar,
   useLoadMore,
 } from "~/components/CollectionBrowse";
+import { CollectionTabs } from "~/components/AppShell";
 import { ButtonMetal } from "~/components/ButtonMetal";
 import { ProductCard } from "~/components/ProductCard";
 import { loadCollectionPage } from "~/lib/collection";
@@ -108,7 +109,7 @@ function Breadcrumb({ collection }: { collection: CollectionData }) {
 
 function CollectionHeader({ collection }: { collection: CollectionData }) {
   return (
-    <div className="mb-8">
+    <div className="mb-4 lg:mb-8">
       <div className="grid gap-6 md:grid-cols-[1fr_16rem] md:items-start">
         <div>
           <h1 className="type-display text-on-surface mb-2">{collection.title}</h1>
@@ -272,10 +273,11 @@ export default function CollectionRoute({ loaderData }: Route.ComponentProps) {
     >
       <CollectionViewedTracker collection={collection} />
       <main className="flex-1" id="main-content" tabIndex={-1}>
-        <div className="max-w-page px-margin mx-auto w-full py-8 md:py-12">
+        <div className="max-w-page px-margin mx-auto w-full py-4 lg:py-12">
           <BreadcrumbJsonLd collection={collection} origin={loaderData.origin} />
           <Breadcrumb collection={collection} />
           <CollectionHeader collection={collection} />
+          <CollectionTabs />
           <CollectionBody loaderData={loaderData} loadMore={loadMore} />
         </div>
       </main>
