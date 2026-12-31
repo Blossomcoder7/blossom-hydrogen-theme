@@ -372,7 +372,7 @@
   text-transform: uppercase;
 }
 
-.site-header-tools > a {
+.site-header-tools > :is(a, button) {
   position: relative;
   display: grid;
   place-items: center;
@@ -384,7 +384,11 @@
   margin-inline-end: -0.75rem;
 }
 
-.site-header-tools img {
+.site-header-tools > button {
+  cursor: pointer;
+}
+
+.site-header-tools :is(img, [aria-pressed] svg) {
   width: 1.375rem;
 }
 

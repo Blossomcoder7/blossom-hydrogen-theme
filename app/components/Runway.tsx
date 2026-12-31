@@ -18,7 +18,7 @@ declare module "react" {
 const COUNT_WORDS = ["No", "One", "Two", "Three"];
 
 const firstAvailable = (piece: RunwayPiece) =>
-  piece.sizes.find((size) => size.available) ?? piece.sizes[0];
+  piece.variants.find((variant) => variant.available) ?? piece.variants[0];
 
 const cssVars = (vars: Record<string, number>) => vars as CSSProperties;
 
@@ -41,7 +41,18 @@ export function Runway({ looks, currency }: { looks: readonly RunwayLook[]; curr
       data-currency={currency}
       data-cart-ready={String(cartReady)}
     >
-      <section className="rw" aria-label="Lookbook">
+      <section
+        className="rw"
+        aria-label="Lookbook"
+        style={{ "--glow": looks[0].tone } as CSSProperties}
+      >
+        <div className="rw-words" aria-hidden="true">
+          {looks.map(({ name }, index) => (
+            <span key={name} className={index === 0 ? "is-on" : undefined}>
+              {name}
+            </span>
+          ))}
+        </div>
         <div className="rw-floor" aria-hidden="true" />
         <div
           className="rw-stage"
@@ -118,10 +129,10 @@ function Look({ look, currency, hidden }: { look: RunwayLook; currency: string; 
   const { pieces } = look;
   const total = pieces
     .map(firstAvailable)
-    .reduce((sum, size) => sum + (size.available ? size.cents : 0), 0);
+    .reduce((sum, variant) => sum + (variant.available ? variant.cents : 0), 0);
 
   return (
-    <div className="rw-look" hidden={hidden}>
+    <div className="rw-look" hidden={hidden} data-tone={look.tone}>
       <h2 className="rw-sr">{look.name}</h2>
       <div className="rw-label">
         <p>In this look</p>
@@ -155,14 +166,8 @@ function Piece({
   currency: string;
 }) {
   const picked = firstAvailable(piece);
-  const compareText = (size: typeof picked) =>
-    size.compareAtCents > size.cents ? formatCents(size.compareAtCents, currency) : "";
-  const sizeData = (size: typeof picked) => ({
-    "data-id": size.id,
-    "data-price": size.cents,
-    "data-price-text": formatCents(size.cents, currency),
-    "data-compare-text": compareText(size),
-  });
+  const image = picked.image ?? piece.image;
+  const reduced = picked.compareAtCents > picked.cents;
 
   return (
     <li
@@ -172,58 +177,56 @@ function Piece({
       data-price={picked.cents}
       data-available={picked.available}
       data-variant={picked.id}
+      data-variants={JSON.stringify(piece.variants)}
     >
       <div className="rw-cloth">
-        {piece.image ? <img src={piece.image} alt={piece.title} draggable={false} /> : null}
+        {image ? <img src={image} alt={piece.title} draggable={false} /> : null}
       </div>
       <div className="rw-info">
-        <h3>{piece.href ? <Link to={piece.href}>{piece.title}</Link> : piece.title}</h3>
+        <h3>
+          <Link to={piece.href}>{piece.title}</Link>
+        </h3>
         <div className="rw-text">
           {piece.detail ? <p className="rw-detail">{piece.detail}</p> : null}
           <p className="rw-price">
             <b>{formatCents(picked.cents, currency)}</b>
-            <s hidden={!compareText(picked)}>{compareText(picked)}</s>
+            <s hidden={!reduced}>{reduced ? formatCents(picked.compareAtCents, currency) : ""}</s>
           </p>
         </div>
-        {piece.sizes.length === 1 ? (
-          <div className="rw-sizes">
-            <span className="rw-one">{piece.sizes[0].label}</span>
-          </div>
-        ) : piece.dropdown ? (
-          <div className="rw-sizes">
-            <select
-              autoComplete="off"
-              aria-label={`Options for ${piece.title}`}
-              defaultValue={picked.id}
+        <div className="rw-options">
+          {piece.options.map(({ name, values }, position) => (
+            <div
+              key={name}
+              className="rw-sizes"
+              role="radiogroup"
+              aria-label={`${name} of ${piece.title}`}
             >
-              {piece.sizes.map((size) => (
-                <option
-                  key={size.label}
-                  value={size.id}
-                  disabled={!size.available}
-                  {...sizeData(size)}
-                >
-                  {size.available ? size.label : `${size.label} · sold out`}
-                </option>
-              ))}
-            </select>
-          </div>
-        ) : (
-          <div className="rw-sizes" role="radiogroup" aria-label={`Size of ${piece.title}`}>
-            {piece.sizes.map((size) => (
-              <button
-                key={size.label}
-                type="button"
-                role="radio"
-                aria-checked={size === picked}
-                disabled={!size.available}
-                {...sizeData(size)}
-              >
-                {size.label}
-              </button>
-            ))}
-          </div>
-        )}
+              {values.map((value) => {
+                const swatch = value.image ? `url("${value.image}")` : value.color;
+                return (
+                  <button
+                    key={value.name}
+                    type="button"
+                    role="radio"
+                    className={swatch ? "rw-swatch" : undefined}
+                    style={swatch ? ({ "--swatch": swatch } as CSSProperties) : undefined}
+                    title={swatch ? value.name : undefined}
+                    aria-label={swatch ? value.name : undefined}
+                    aria-checked={picked.values[position] === value.name}
+                    data-value={value.name}
+                    disabled={
+                      !piece.variants.some(
+                        (variant) => variant.available && variant.values[position] === value.name,
+                      )
+                    }
+                  >
+                    {swatch ? null : value.name}
+                  </button>
+                );
+              })}
+            </div>
+          ))}
+        </div>
       </div>
       <button
         type="button"

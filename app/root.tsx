@@ -29,6 +29,7 @@ import { Header } from "~/components/Header";
 import { SearchDrawer } from "~/components/SearchDrawer";
 import { SITE_LOADER_SCRIPT, SiteLoader } from "~/components/SiteLoader";
 import { SmoothScroll } from "~/components/SmoothScroll";
+import { THEME_SCRIPT } from "~/components/ThemeToggle";
 import { CartProvider } from "~/lib/cart";
 import { cartHandlers } from "~/lib/cart-handlers";
 import { useNonce } from "~/lib/csp";
@@ -130,12 +131,13 @@ export function Layout({ children }: { children: ReactNode }) {
   const rootData = useRouteLoaderData<typeof loader>("root");
 
   return (
-    // The loader script marks this element before React starts.
+    // The theme and loader scripts mark this element before React starts.
     <html lang={rootData ? getHtmlLang(rootData.locale.language) : "en"} suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <meta name="theme-color" content="#111111" />
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <script nonce={nonce} dangerouslySetInnerHTML={{ __html: SITE_LOADER_SCRIPT }} />
         {rootData ? (
           <ShopifyScripts

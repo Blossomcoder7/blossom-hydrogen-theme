@@ -15,10 +15,30 @@ function Icon({ children }: { children: ReactNode }) {
   );
 }
 
-/** Tab bar at the bottom of the screen. */
+/** Liquid glass tab bar at the bottom of the screen. */
 export function AppTabs() {
   return (
     <nav aria-label="Tabs" className="app-tabs lg:hidden">
+      {/* Bends the page behind the bar like thick glass. */}
+      <svg className="app-glass" aria-hidden="true">
+        <filter id="app-glass" x="0%" y="0%" width="100%" height="100%">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.008"
+            numOctaves="2"
+            seed="92"
+            result="noise"
+          />
+          <feGaussianBlur in="noise" stdDeviation="2" result="blurred" />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="blurred"
+            scale="70"
+            xChannelSelector="R"
+            yChannelSelector="G"
+          />
+        </filter>
+      </svg>
       <NavLink to="/" end>
         <Icon>
           <path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z" />

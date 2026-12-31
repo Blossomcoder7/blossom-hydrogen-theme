@@ -11,3 +11,19 @@ export function availabilityLabel(options: readonly Option[]): string | null {
     });
   return parts.length > 0 ? `Available in ${new Intl.ListFormat("en").format(parts)}` : null;
 }
+
+/**
+ * The variant to show once `chosen[changed]` has been clicked: the exact combination, or the
+ * first one in stock with the clicked value when that combination is missing or sold out.
+ */
+export function pickVariant<V extends { available: boolean; values: readonly string[] }>(
+  variants: readonly V[],
+  chosen: readonly string[],
+  changed: number,
+): V | undefined {
+  const inStock = variants.filter((variant) => variant.available);
+  return (
+    inStock.find(({ values }) => values.every((value, i) => value === chosen[i])) ??
+    inStock.find(({ values }) => values[changed] === chosen[changed])
+  );
+}
