@@ -136,7 +136,7 @@
 
 /* The lookbook only slides under the header when it is the first section. */
 .ed-banner + .slr.slr,
-.ed-panels + .slr.slr {
+.ed-marquee + .slr.slr {
   margin-top: 0;
 }
 

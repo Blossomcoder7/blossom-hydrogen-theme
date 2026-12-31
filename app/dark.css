@@ -189,11 +189,11 @@
     background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.28) 15% 85%, transparent);
   }
 
-  .slr.slr .rw-sizes :is(button, select) {
+  .slr.slr .rw-sizes button {
     border-color: rgb(255 255 255 / 0.3);
   }
 
-  .slr.slr .rw-sizes button[aria-checked="true"],
+  .slr.slr .rw-sizes button[aria-checked="true"]:not(.rw-swatch),
   .slr.slr .rw-toast p {
     color: #111;
   }

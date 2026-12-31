@@ -1,5 +1,5 @@
 /* Moving collections on the homepage. Dark mode only changes the variables, in dark.css. */
-.ed-marquee {
+/* .ed-marquee {
   --ground: #c8fa5f;
   --ink: #0b0d12;
   --shade: transparent;
@@ -15,8 +15,30 @@
     var(--ground);
   color: var(--ink);
   font-family: "Poppins", sans-serif;
-}
+} */
 
+
+
+.ed-marquee {
+    --ground: #c8fa5f;
+    --ink: #0b0d12;
+    --shade: transparent;
+    --glass: rgb(255 255 255 / 0.62);
+    --rim: rgb(255 255 255 / 0.95);
+    --zigzag: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='14' fill='none' stroke='%2388a860' stroke-opacity='.55'%3E%3Cpath d='M-2 12 6 4l12 8 8-8' stroke-linejoin='bevel'/%3E%3C/svg%3E");
+    --gap: clamp(0.75rem, 1.1vw, 1.5rem);
+    padding-block: clamp(2.5rem, 3vw, 4.5rem) clamp(3rem, 4.5vw, 6rem);
+    overflow: hidden;
+    background: linear-gradient(var(--shade), var(--shade)),
+    var(--photo, var(--zigzag)),
+    var(--ground);
+    color: var(--ink);
+    font-family: "Poppins", sans-serif;
+    background: url(https://cdn.shopify.com/s/files/1/1017/6862/6495/files/pexels-zkadoshi-35285733.jpg?v=1798692894);
+    background-attachment: fixed;
+    background-position: center;
+    background-size: cover;
+}
 .ed-marquee[data-photo] {
   background-position: center;
   background-size: cover;
@@ -26,6 +48,7 @@
   display: flex;
   width: max-content;
   animation: ed-marquee var(--seconds) linear infinite;
+  color:#fff;
 }
 
 .ed-marquee-row:nth-child(even) .ed-marquee-track {
@@ -50,19 +73,20 @@
 }
 
 .ed-marquee-words span {
-  display: flex;
-  align-items: center;
+    display: flex;
+    align-items: center;
+    font-size: 40px;
+    letter-spacing: normal;
 }
-
 .ed-marquee-words span:nth-child(odd) {
   color: transparent;
-  -webkit-text-stroke: 1.5px var(--ink);
+  -webkit-text-stroke: 1.5px #fff;
 }
 
 .ed-marquee-words svg {
   width: 0.36em;
   margin-inline: 0.65em;
-  color: var(--ink);
+  color: #fff;
   stroke-width: 2;
 }
 

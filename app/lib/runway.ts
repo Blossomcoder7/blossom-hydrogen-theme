@@ -1,6 +1,7 @@
 // @ts-nocheck -- plain JavaScript, ported from the Smartduke Studio Liquid section.
 // Browser only: Runway.tsx imports it after hydration.
 import { CART_DRAWER_ID, openDialogFromLinkClick } from "~/lib/cart-drawer";
+import { pickVariant } from "~/lib/product-options";
 import { formatCents } from "~/lib/runway-looks";
 
 /* The live look stands in front with one look on either side; the others wait out of sight.
@@ -336,6 +337,7 @@ class SoleneRunway extends HTMLElement {
     this.lists = this.looks.map((look) => [...look.querySelectorAll(".rw-piece")]);
     this.chip = this.querySelector(".rw-chip");
     this.ticks = [...this.querySelectorAll(".rw-ticks button")];
+    this.words = [...this.querySelectorAll(".rw-words span")];
     this.toastBox = this.querySelector(".rw-toast");
     this.N = this.figures.length;
     if (!this.N) return;
@@ -384,14 +386,26 @@ class SoleneRunway extends HTMLElement {
     });
     this.querySelectorAll(".rw-piece").forEach((piece) => {
       on(piece.querySelector(".rw-add"), "click", () => this.toggle(piece));
-      const select = piece.querySelector("select");
-      if (select) on(select, "change", () => this.pick(piece, select.selectedOptions[0]));
-      const sizes = [...piece.querySelectorAll(".rw-sizes button")];
-      sizes.forEach((size) =>
-        on(size, "click", () => {
-          sizes.forEach((b) => b.setAttribute("aria-checked", String(b === size)));
-          this.pick(piece, size);
-        }),
+      const groups = [...piece.querySelectorAll(".rw-sizes")].map((group) => [
+        ...group.querySelectorAll("button"),
+      ]);
+      const variants = JSON.parse(piece.dataset.variants);
+      const checked = (b) => b.getAttribute("aria-checked") === "true";
+      groups.forEach((buttons, g) =>
+        buttons.forEach((button) =>
+          on(button, "click", () => {
+            const chosen = groups.map((all) => all.find(checked)?.dataset.value);
+            chosen[g] = button.dataset.value;
+            const variant = pickVariant(variants, chosen, g);
+            if (!variant) return;
+            groups.forEach((all, i) =>
+              all.forEach((b) =>
+                b.setAttribute("aria-checked", String(b.dataset.value === variant.values[i])),
+              ),
+            );
+            this.pick(piece, variant);
+          }),
+        ),
       );
     });
     this.hang(on);
@@ -485,7 +499,7 @@ class SoleneRunway extends HTMLElement {
       st.setProperty("--o", (open * seen).toFixed(3));
       st.pointerEvents = seen < 0.3 ? "none" : "";
       st.zIndex = Math.round(10 + Math.cos(angle) * 9);
-      st.cursor = i === front ? "" : "pointer";
+      st.cursor = i === front ? "grab" : "pointer";
       if (figure.isLive !== isFront) {
         figure.isLive = isFront;
         figure.classList.toggle("is-front", isFront);
@@ -500,6 +514,10 @@ class SoleneRunway extends HTMLElement {
       this.looks.forEach((el, i) => {
         el.hidden = i !== front;
       });
+      this.words.forEach((el, i) => el.classList.toggle("is-on", i === front));
+      const { tone } = this.looks[front].dataset;
+      if (tone) this.root.style.setProperty("--glow", tone);
+      else this.root.style.removeProperty("--glow");
       this.ticks.forEach((el, i) => {
         el.classList.toggle("is-on", i === front);
         el.setAttribute("aria-current", String(i === front));
@@ -659,15 +677,24 @@ class SoleneRunway extends HTMLElement {
   }
 
   /* ----- pointer ----- */
-  /* a round label under the pointer, over the buttons that add */
+  /* a round label under the pointer that says what a click or a drag does there */
   follow(e) {
-    const button =
-      e.pointerType === "mouse" && e.target.closest(".rw-add:not([disabled]), .rw-all");
-    this.chip.classList.toggle("is-on", Boolean(button));
-    if (!button) return;
+    const text = e.pointerType === "mouse" ? this.hint(e.target) : "";
+    this.chip.classList.toggle("is-on", Boolean(text));
+    if (!text) return;
     const r = this.root.getBoundingClientRect();
-    this.chip.textContent = button.getAttribute("aria-pressed") === "true" ? "Undo" : "Add";
+    this.chip.textContent = text;
     this.chip.style.transform = `translate(${e.clientX - r.left + 26}px, ${e.clientY - r.top + 42}px)`;
+  }
+
+  hint(target) {
+    if (this.dragging) return "Drag";
+    const button = target.closest(".rw-add:not([disabled]), .rw-all");
+    if (button) return button.getAttribute("aria-pressed") === "true" ? "Undo" : "Add";
+    if (target.closest(".rw-cloth")) return "Grab";
+    const figure = target.closest(".rw-figure");
+    if (!figure || this.N < 2) return "";
+    return figure.classList.contains("is-front") ? "Drag" : "View";
   }
 
   down(e) {
@@ -706,14 +733,25 @@ class SoleneRunway extends HTMLElement {
   }
 
   /* ----- buying ----- */
-  pick(piece, option) {
-    if (!piece.dataset.variant || !option.dataset.id) return;
-    piece.dataset.variant = option.dataset.id;
-    piece.dataset.price = option.dataset.price;
-    piece.querySelector(".rw-price b").textContent = option.dataset.priceText;
+  pick(piece, variant) {
+    piece.dataset.variant = variant.id;
+    piece.dataset.price = variant.cents;
+    piece.querySelector(".rw-price b").textContent = this.money(variant.cents);
+    const reduced = variant.compareAtCents > variant.cents;
     const was = piece.querySelector(".rw-price s");
-    was.textContent = option.dataset.compareText;
-    was.hidden = !option.dataset.compareText;
+    was.textContent = reduced ? this.money(variant.compareAtCents) : "";
+    was.hidden = !reduced;
+
+    const img = piece.querySelector(".rw-cloth img");
+    if (img && variant.image && variant.image !== img.src) {
+      img.src = variant.image;
+      const cloth = this.cloths.get(piece);
+      if (cloth) {
+        cloth.source = variant.image;
+        void cloth.load(variant.image);
+        cloth.kick(0.8);
+      }
+    }
 
     const i = this.lists.findIndex((list) => list.includes(piece));
     const total = this.looks[i].querySelector("[data-total]");
@@ -787,10 +825,7 @@ class SoleneRunway extends HTMLElement {
 
     this.busy = true;
     this.showBag();
-    const sent = this.send(pieces).then(
-      (ok) => ({ ok }),
-      (error) => ({ error }),
-    );
+    const sent = this.send(pieces).catch((error) => error);
     if (whole) {
       await Promise.all(
         pieces.map((p, n) => {
@@ -799,7 +834,7 @@ class SoleneRunway extends HTMLElement {
         }),
       );
     } else await wait(calm() ? 0 : 420);
-    const { ok, error } = await sent;
+    const error = await sent;
     if (!this.isConnected) return;
 
     if (error) {
@@ -816,23 +851,16 @@ class SoleneRunway extends HTMLElement {
     }
 
     await this.flyToCart();
-    if (ok) {
-      const n = pieces.length;
-      this.toast(n + (n === 1 ? " piece" : " pieces") + " added to your cart", true);
-    } else {
-      this.toast("These are demo pieces. Create your own looks in Shopify to sell them");
-    }
+    const n = pieces.length;
+    this.toast(n + (n === 1 ? " piece" : " pieces") + " added to your cart", true);
     this.basket.clear();
     this.label();
     this.busy = false;
   }
 
-  /* the real add to cart; null when there are only demo pieces */
+  /* the real add to cart */
   async send(pieces) {
-    const lines = pieces
-      .filter((p) => p.dataset.variant)
-      .map((p) => ({ merchandiseId: p.dataset.variant, quantity: 1 }));
-    if (!lines.length) return null;
+    const lines = pieces.map((p) => ({ merchandiseId: p.dataset.variant, quantity: 1 }));
     /* before the cart has loaded, Shopify's default handler would run and hide the shopper's other lines */
     const updateCart = window.Shopify?.actions?.updateCart;
     if (this.dataset.cartReady !== "true" || !updateCart || updateCart.isDefault()) {
@@ -840,7 +868,6 @@ class SoleneRunway extends HTMLElement {
     }
     const { userErrors } = await updateCart({ lines });
     if (userErrors?.length) throw new Error(userErrors[0].message);
-    return true;
   }
 
   /* ----- the bag ----- */

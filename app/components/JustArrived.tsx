@@ -257,7 +257,13 @@ function ArrivedCard({ product }: { product: JustArrivedProduct }) {
 }
 
 /** Product slider under the banner. */
-export function JustArrived({ products }: { products: readonly JustArrivedProduct[] }) {
+export function JustArrived({
+  products,
+  viewAll,
+}: {
+  products: readonly JustArrivedProduct[];
+  viewAll: string;
+}) {
   const rail = useRef<HTMLUListElement>(null);
   const [ends, setEnds] = useState({ start: true, end: false });
 
@@ -289,7 +295,7 @@ export function JustArrived({ products }: { products: readonly JustArrivedProduc
     <section className="ed-arrived" aria-labelledby="just-arrived-heading">
       <div className="ed-arrived-head">
         <h2 id="just-arrived-heading">Just arrived</h2>
-        <Link to="/collections">View all</Link>
+        <Link to={viewAll}>View all</Link>
         <button
           type="button"
           aria-label="Previous products"
