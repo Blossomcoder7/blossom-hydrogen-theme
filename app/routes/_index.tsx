@@ -8,6 +8,7 @@ import {
   COLLECTION_CARD_FRAGMENT,
   type CollectionCardData,
 } from "~/components/CollectionCard";
+import { COLLECTION_MARQUEE_FRAGMENT, CollectionMarquee } from "~/components/CollectionMarquee";
 import { COLLECTION_PANEL_FRAGMENT, CollectionPanels } from "~/components/CollectionPanels";
 import { CloserLook, EditorialHero } from "~/components/EditorialHome";
 import { JUST_ARRIVED_FRAGMENT, JustArrived } from "~/components/JustArrived";
@@ -45,6 +46,11 @@ const HOME_QUERY = gql(
       panels: collections(first: 50, sortKey: ID) {
         nodes {
           ...CollectionPanel
+        }
+      }
+      marquee: collections(first: 20, sortKey: ID) {
+        nodes {
+          ...CollectionMarquee
         }
       }
       runwayLooks: collections(first: 8, query: "title:Look*", sortKey: TITLE) {
@@ -106,7 +112,13 @@ const HOME_QUERY = gql(
       }
     }
   `,
-  [PRODUCT_CARD_FRAGMENT, JUST_ARRIVED_FRAGMENT, COLLECTION_CARD_FRAGMENT, COLLECTION_PANEL_FRAGMENT],
+  [
+    PRODUCT_CARD_FRAGMENT,
+    JUST_ARRIVED_FRAGMENT,
+    COLLECTION_CARD_FRAGMENT,
+    COLLECTION_PANEL_FRAGMENT,
+    COLLECTION_MARQUEE_FRAGMENT,
+  ],
 );
 
 export function meta({ matches }: Route.MetaArgs) {
@@ -141,6 +153,7 @@ export const loader = withStorefrontRateLimit(async ({ context }: Route.LoaderAr
     featuredProducts,
     featuredCollections,
     panels: data?.panels.nodes ?? [],
+    marquee: data?.marquee.nodes ?? [],
     heroCollections,
   };
 });
@@ -219,6 +232,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
       <AppHomeTop categories={loaderData.panels} />
       <Banner />
       <JustArrived products={loaderData.featuredProducts} />
+      <CollectionMarquee collections={loaderData.marquee} />
       <CollectionPanels collections={loaderData.panels} />
       <Runway looks={loaderData.looks} currency={loaderData.currency} />
       <EditorialHero hero={hero} products={loaderData.featuredProducts} />

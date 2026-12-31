@@ -307,11 +307,10 @@
     }
 
     .ed-arrived-add {
-      width: 2.75rem;
-      height: 2.75rem;
-      border-radius: 50%;
-    }
-
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+   }
     .ed-arrived-quick {
       inset: auto 0.375rem 0.375rem;
     }
@@ -321,13 +320,14 @@
       text-transform: none;
     }
 
-    .ed-arrived h3 a {
-      font-size: 0.8125rem;
-    }
+  .ed-arrived h3 a {
+    font-size: 10px;
+    font-weight: 400;
+}
 
     .ed-arrived-card .ed-arrived-available {
       margin-block-start: 0.375rem;
-      font-size: 0.75rem;
+      font-size: 7px;
     }
 
     /* ─── Home: other sections ─── */

@@ -1,0 +1,269 @@
+/* Dark mode. ThemeToggle.tsx sets data-theme on <html>; every dark color is in this file.
+   Everything is nested in :root[data-theme] so that it wins over the styles of the sections. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-surface: #121212;
+  --color-surface-secondary: #242424;
+  --color-on-surface: #f4f4f2;
+  --color-on-surface-secondary: #a8a8a4;
+  --color-border: #383838;
+  --color-primary: #f4f4f2;
+  --color-interactive-text: #111;
+  --color-accent: #c9c9c4;
+  --color-hover: rgb(255 255 255 / 0.06);
+
+  --color-button-primary: #fff;
+  --color-button-primary-hover: #e9e9e9;
+  --color-button-primary-active: #ddd;
+  --color-button-primary-text: #111;
+
+  /* Lighter as text; the badges keep their strong color behind white text. */
+  --color-sale: #ff8080;
+  --color-success: #4ade80;
+  --color-warning: #fbbf24;
+  --color-info: #8ab8ff;
+  --color-badge-sale: #dc2626;
+  --color-badge-sale-text: #fff;
+  --color-badge-success: #047857;
+  --color-badge-success-text: #fff;
+  --color-badge-warning: #b45309;
+  --color-badge-warning-text: #fff;
+  --color-badge-info: #2563eb;
+  --color-badge-info-text: #fff;
+
+  --app-page: #121212;
+  --app-tile: #2a2a2a;
+  --app-shadow: 0 0 0 1px rgb(255 255 255 / 0.06);
+
+  /* The icons are black files. */
+  img[src^="/icons/"] {
+    filter: invert(1);
+  }
+
+  .filter-swatch .filter-check-icon {
+    color: #fff;
+  }
+
+  /* ─── Header: its text is white over the banner and over the dark bar alike ─── */
+  .site-header {
+    border-color: rgb(255 255 255 / 0.14);
+    color: #fff;
+  }
+
+  .site-header::before {
+    background: var(--color-surface);
+  }
+
+  .site-header:is(:hover, :focus-within, [data-open]),
+  .mega-menu {
+    background: var(--color-surface);
+  }
+
+  .mega-menu {
+    border-color: rgb(255 255 255 / 0.1);
+  }
+
+  .site-header :is(.site-header-row, .button-icon, img, .site-header-count) {
+    animation: none !important;
+  }
+
+  .site-header-count {
+    background: #fff;
+    color: #111;
+  }
+
+  /* ─── Country drawer: smoked glass ─── */
+  .country-drawer {
+    color: #fff;
+  }
+
+  .country-drawer::before {
+    background: rgb(18 18 18 / 0.45);
+    backdrop-filter: blur(3px) saturate(1.8);
+  }
+
+  .country-drawer::after {
+    background: rgb(18 18 18 / 0.62);
+  }
+
+  .country-drawer-body::before {
+    box-shadow:
+      inset 1.5px 1px 0 rgb(255 255 255 / 0.35),
+      inset 0 -1px 0 rgb(255 255 255 / 0.15);
+  }
+
+  .country-drawer-close,
+  .country-drawer form,
+  .country-drawer [aria-current] {
+    border-color: rgb(255 255 255 / 0.22);
+    background: rgb(255 255 255 / 0.12);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25);
+  }
+
+  .country-drawer-close:hover,
+  .country-drawer li a:hover {
+    background: rgb(255 255 255 / 0.2);
+  }
+
+  .country-drawer form:focus-within,
+  .country-drawer :is(a, button):focus-visible {
+    outline-color: #fff;
+  }
+
+  .country-drawer input::placeholder {
+    color: rgb(255 255 255 / 0.75);
+  }
+
+  .country-drawer ul {
+    scrollbar-color: rgb(255 255 255 / 0.3) transparent;
+  }
+
+  /* ─── Home ─── */
+  .ed-arrived {
+    background: var(--color-surface);
+    color: var(--color-on-surface);
+  }
+
+  .ed-arrived-media {
+    background: var(--color-surface-secondary);
+  }
+
+  .ed-arrived-badge {
+    color: #111;
+  }
+
+  .ed-arrived-card :is(s, .ed-arrived-available) {
+    color: var(--color-on-surface-secondary);
+  }
+
+  .ed-arrived-add {
+    background: #fff;
+    color: #111;
+  }
+
+  .ed-arrived-options {
+    background: var(--color-surface-secondary);
+  }
+
+  .ed-arrived-option {
+    border-color: #555;
+  }
+
+  .ed-arrived-option:hover:enabled {
+    border-color: #fff;
+    background: #fff;
+    color: #111;
+  }
+
+  .ed-marquee {
+    --ground: #14170f;
+    --ink: #d3fb7c;
+    --glass: rgb(38 42 32 / 0.62);
+    --rim: rgb(255 255 255 / 0.16);
+  }
+
+  .ed-marquee[data-photo] {
+    --shade: rgb(0 0 0 / 0.65);
+  }
+
+  .ed-marquee-pill:not(:hover) {
+    color: #fff;
+  }
+
+  .ed-panels {
+    background: none;
+  }
+
+  /* ─── Lookbook ─── */
+  .slr.slr {
+    --ink: #f4f4f2;
+    --tone: #45454a; /* lighter than the page, so that black clothes stay visible */
+  }
+
+  .slr.slr .rw {
+    background: var(--tone);
+  }
+
+  .slr.slr .rw-floor {
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.28) 15% 85%, transparent);
+  }
+
+  .slr.slr .rw-sizes :is(button, select) {
+    border-color: rgb(255 255 255 / 0.3);
+  }
+
+  .slr.slr .rw-sizes button[aria-checked="true"],
+  .slr.slr .rw-toast p {
+    color: #111;
+  }
+
+  .slr.slr .rw-toast a {
+    background: #111;
+  }
+
+  @media (width < 64rem) {
+    /* ─── App layout ─── */
+    .app-tabs::after {
+      background: rgb(24 24 24 / 0.68);
+      box-shadow:
+        inset 1px 1px 0 rgb(255 255 255 / 0.25),
+        inset 0 0 5px rgb(255 255 255 / 0.15);
+    }
+
+    .app-tabs a {
+      color: #d6d6d2;
+    }
+
+    .app-tabs a[aria-current],
+    .app-categories a,
+    .app-chips a {
+      color: #fff;
+    }
+
+    :is(.app-tabs, .app-chips, .app-home-top, .app-thumbs) :is(a, button):focus-visible {
+      outline-color: #fff;
+    }
+
+    :is(
+      .app-search,
+      .app-categories img,
+      .product-card,
+      .ed-arrived-card,
+      .ed-list a,
+      .app-chips a,
+      .app-thumbs button,
+      .app-buybar
+    ) {
+      background: #1e1e1e;
+    }
+
+    .app-search {
+      color: var(--color-on-surface-secondary);
+    }
+
+    .app-chips a[aria-current] {
+      background: #fff;
+      color: #111;
+    }
+
+    .app-thumbs button[aria-current] {
+      border-color: #fff;
+    }
+
+    .app-buybar {
+      box-shadow: 0 0 0 1px rgb(255 255 255 / 0.12);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .ed-marquee {
+      --glass: #262a20;
+    }
+
+    .app-tabs::after,
+    .country-drawer::before {
+      background: #1e1e1e;
+    }
+  }
+}

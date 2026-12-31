@@ -1,0 +1,163 @@
+/* Moving collections on the homepage. Dark mode only changes the variables, in dark.css. */
+.ed-marquee {
+  --ground: #c8fa5f;
+  --ink: #0b0d12;
+  --shade: transparent;
+  --glass: rgb(255 255 255 / 0.62);
+  --rim: rgb(255 255 255 / 0.95);
+  --zigzag: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='14' fill='none' stroke='%2388a860' stroke-opacity='.55'%3E%3Cpath d='M-2 12 6 4l12 8 8-8' stroke-linejoin='bevel'/%3E%3C/svg%3E");
+  --gap: clamp(0.75rem, 1.1vw, 1.5rem);
+  padding-block: clamp(2.5rem, 3vw, 4.5rem) clamp(3rem, 4.5vw, 6rem);
+  overflow: hidden;
+  background:
+    linear-gradient(var(--shade), var(--shade)),
+    var(--photo, var(--zigzag)),
+    var(--ground);
+  color: var(--ink);
+  font-family: "Poppins", sans-serif;
+}
+
+.ed-marquee[data-photo] {
+  background-position: center;
+  background-size: cover;
+}
+
+.ed-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: ed-marquee var(--seconds) linear infinite;
+}
+
+.ed-marquee-row:nth-child(even) .ed-marquee-track {
+  animation-direction: reverse;
+}
+
+@keyframes ed-marquee {
+  to {
+    transform: translateX(calc(-100% / var(--copies)));
+  }
+}
+
+/* ─── Large words ─── */
+.ed-marquee-words {
+  margin-block-end: clamp(2rem, 4vw, 5rem);
+  font-size: clamp(2.25rem, 4.2vw, 6rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ed-marquee-words span {
+  display: flex;
+  align-items: center;
+}
+
+.ed-marquee-words span:nth-child(odd) {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--ink);
+}
+
+.ed-marquee-words svg {
+  width: 0.36em;
+  margin-inline: 0.65em;
+  color: var(--ink);
+  stroke-width: 2;
+}
+
+/* ─── Collections ─── */
+.ed-marquee-rows {
+  display: grid;
+  gap: var(--gap);
+}
+
+.ed-marquee-row {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.ed-marquee-row ul {
+  display: flex;
+}
+
+.ed-marquee-row li {
+  padding-inline-end: var(--gap);
+}
+
+/* Frosted glass, with light along its rim. */
+.ed-marquee-pill {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.4375rem 2.25rem 0.4375rem 0.4375rem;
+  border-radius: 999px;
+  background: var(--glass);
+  box-shadow:
+    inset 1px 1.5px 0 var(--rim),
+    inset -1px -1px 0 var(--rim),
+    inset 0 0 0.875rem var(--rim);
+  backdrop-filter: blur(6px) saturate(1.6);
+  color: inherit;
+  font-size: clamp(1rem, 0.95vw, 1.375rem);
+  line-height: 1.3;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ed-marquee-pill img {
+  width: clamp(6.25rem, 6.8vw, 10rem);
+  aspect-ratio: 3 / 2;
+  border-radius: 999px;
+  object-fit: cover;
+}
+
+.ed-marquee-pill small {
+  display: block;
+  margin-block-end: 0.125rem;
+  font-size: 0.8em;
+}
+
+.editorial .ed-marquee-pill:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -4px;
+}
+
+@media (hover: hover) {
+  .ed-marquee-rows:hover .ed-marquee-track {
+    animation-play-state: paused;
+  }
+
+  .ed-marquee-pill:hover {
+    background: var(--color-button-primary);
+    box-shadow: none;
+    color: var(--color-button-primary-text);
+  }
+}
+
+/* Back to the start, where the browser can scroll to the focused collection. */
+.ed-marquee-rows:has(:focus-visible) .ed-marquee-track {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ed-marquee-track {
+    animation: none;
+  }
+
+  .ed-marquee-row {
+    overflow-x: auto;
+  }
+
+  .ed-marquee-row ul[aria-hidden] {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .ed-marquee {
+    --glass: #fff;
+  }
+}

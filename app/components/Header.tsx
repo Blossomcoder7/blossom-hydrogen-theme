@@ -8,6 +8,7 @@ import type { NavItem } from "~/lib/navigation";
 import { BackButton } from "./AppShell";
 import { CountrySelector } from "./CountrySelector";
 import { MobileNav, MobileNavTrigger } from "./MobileNav";
+import { ThemeToggle } from "./ThemeToggle";
 
 import "~/header.css";
 
@@ -124,6 +125,7 @@ export function Header({ navigation }: { navigation: readonly NavItem[] }) {
 
         <div className="site-header-tools">
           <CountrySelector className="max-xl:hidden" />
+          <ThemeToggle />
           <Link
             to="/search"
             aria-label="Search"
