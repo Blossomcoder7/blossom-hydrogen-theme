@@ -96,12 +96,41 @@
       height: 4.25rem;
       margin-inline: auto;
       padding: 0.375rem;
-      border-radius: 1.5rem;
-      background: #fff;
+      overflow: hidden;
+      border-radius: 2rem;
       box-shadow:
-        0 0 0 1px rgb(17 17 17 / 0.05),
-        0 0.75rem 2rem -0.5rem rgb(17 17 17 / 0.28);
+        0 6px 6px rgb(0 0 0 / 0.12),
+        0 0 20px rgb(0 0 0 / 0.12);
       font-family: "Poppins", sans-serif;
+    }
+
+    /* The glass, in two layers: the bent page, then the tint and the light along the rim.
+       The tint keeps the dark labels readable over the black footer too. */
+    .app-tabs::before,
+    .app-tabs::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+    }
+
+    .app-tabs::before {
+      backdrop-filter: blur(3px) saturate(1.5);
+      filter: url("#app-glass");
+    }
+
+    .app-tabs::after {
+      background: rgb(255 255 255 / 0.55);
+      box-shadow:
+        inset 1px 1px 0 rgb(255 255 255 / 0.75),
+        inset 0 0 5px rgb(255 255 255 / 0.75);
+    }
+
+    .app-tabs .app-glass {
+      position: absolute;
+      width: 0;
+      height: 0;
     }
 
     .app-tabs a {
@@ -111,7 +140,7 @@
       justify-content: center;
       gap: 0.25rem;
       border-radius: 1.125rem;
-      color: #6b6761;
+      color: #2b2926;
       font-size: 0.6875rem;
       font-weight: 500;
       text-decoration: none;
@@ -122,6 +151,11 @@
       stroke-width: 1.6;
       stroke-linejoin: round;
       stroke-linecap: round;
+      transition: scale 0.4s cubic-bezier(0.175, 0.885, 0.32, 2.2);
+    }
+
+    .app-tabs a:active svg {
+      scale: 0.85;
     }
 
     .app-tabs a[aria-current] {
@@ -508,5 +542,11 @@
 @media (hover: none) {
   .ed-arrived-slides img:not(:first-child) {
     display: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root .app-tabs::after {
+    background: #fff;
   }
 }
